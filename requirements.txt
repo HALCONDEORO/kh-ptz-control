@@ -5,4 +5,4 @@
 PyQt5>=5.15.11,<6
 # PyYAML 6.0.4 requires Python 3.10; retain Bullseye/Python 3.9 support.
 PyYAML>=6.0.3,<7; python_version < "3.10"
-PyYAML>=6.0.4,<7; python_version >= "3.10"
+PyYAML>=6.0.5,<7; python_version >= "3.10"
