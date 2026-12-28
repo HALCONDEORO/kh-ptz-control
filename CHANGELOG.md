@@ -8,6 +8,17 @@ This project uses a simple versioning approach while it is still in early produc
 - Minor version: new features or significant refactors.
 - Major version: breaking changes for installation, configuration or customer deployments.
 
+## 1.2.5 (2026-12-28)
+
+### Fixed
+
+- The session save receipt at the bottom of the screen no longer stays for the
+  whole session. A healthy receipt retires itself after a few seconds and can be
+  hidden by clicking it; a failed or unavailable save keeps its place and cannot
+  be clicked away. The receipt shows the local clock time instead of a fixed
+  `UTC` suffix, so it matches the clock in the room; the UTC instant stays in the
+  logs.
+
 ## Unreleased
 
 ### Added

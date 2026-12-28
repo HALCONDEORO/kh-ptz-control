@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 import threading
 import os
@@ -34,7 +34,9 @@ class PersistenceStatus:
         key = path_key(path)
         with self._lock:
             if confirmed:
-                self._last_confirmed = datetime.now(timezone.utc).strftime("%H:%M:%S UTC")
+                # Local wall-clock: this string is read on the hall display, so it
+                # must match the clock in the room. The UTC instant is in the logs.
+                self._last_confirmed = datetime.now().astimezone().strftime("%H:%M:%S %Z")
                 self._failed.discard(key)
             elif len(self._failed) < 128 or key in self._failed:
                 self._failed.add(key)
