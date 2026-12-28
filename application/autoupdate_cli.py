@@ -41,6 +41,11 @@ API = "https://api.github.com"
 STATE_FILE = Path("/var/lib/khptz/autoupdate.json")
 DISABLED_MARKER = Path("/etc/khptz/autoupdate.disabled")
 INSTALL_STATE = Path("/etc/khptz/install-state.env")
+ROLLBACK_SCRIPT = Path("/opt/khptz/runtime/installer/rollback.sh")
+LOCK_FILE = Path("/run/khptz-autoupdate.lock")
+#: How the CLI is invoked when it calls itself. A test replaces this with a shim
+#: so the real shelling-out is exercised without a running appliance.
+KHPTZ_CMD = [sys.executable, "-m", "runtime.cli"]
 SERVICE = "khptz-control"
 TIMER = "khptz-autoupdate.timer"
 
@@ -136,7 +141,7 @@ def appliance_state() -> ApplianceState:
         idle_for = float("inf")
     doctor_failures = 0
     try:
-        result = _run(["khptz", "doctor", "--json"], timeout=120)
+        result = _run(KHPTZ_CMD + ["doctor", "--json"], timeout=120)
         report = json.loads(result.stdout or "{}")
         doctor_failures = sum(
             1 for check in report.get("checks", [])
@@ -151,7 +156,7 @@ def appliance_state() -> ApplianceState:
         seconds_since_operator_activity=idle_for,
         scheduled_session_now=_scheduled_session_now(),
         doctor_blocking_failures=doctor_failures,
-        update_already_running=Path("/run/khptz-autoupdate.lock").exists(),
+        update_already_running=LOCK_FILE.exists(),
         disabled_by_operator=DISABLED_MARKER.exists(),
         free_disk_bytes=free,
     )
@@ -219,7 +224,7 @@ def sha256_of(path: Path) -> str:
 # ── the appliance actions ───────────────────────────────────────────────────
 
 def backup() -> None:
-    result = _run([sys.executable, "-m", "runtime.cli", "backup"], timeout=900)
+    result = _run(KHPTZ_CMD + ["backup"], timeout=900)
     if result.returncode != 0:
         raise RuntimeError(result.stderr.strip() or f"khptz backup exited {result.returncode}")
 
@@ -248,12 +253,12 @@ def deploy(archive: Path) -> None:
 def health() -> bool:
     if not _unit_active(SERVICE):
         return False
-    result = _run(["khptz", "verify-install"], timeout=180)
+    result = _run(KHPTZ_CMD + ["verify-install"], timeout=180)
     return result.returncode == 0
 
 
 def rollback(previous: str) -> None:
-    result = _run(["sudo", "bash", "/opt/khptz/runtime/installer/rollback.sh", "--to", previous], timeout=1800)
+    result = _run(["sudo", "bash", str(ROLLBACK_SCRIPT), "--to", previous], timeout=1800)
     if result.returncode != 0:
         raise RuntimeError(result.stderr.strip() or f"rollback exited {result.returncode}")
     _run(["sudo", "systemctl", "start", SERVICE], timeout=120)
@@ -302,7 +307,7 @@ def cmd_status() -> int:
 
 
 def cmd_run() -> int:
-    lock = Path("/run/khptz-autoupdate.lock")
+    lock = LOCK_FILE
     if lock.exists():
         print("  another update is running")
         return 1
