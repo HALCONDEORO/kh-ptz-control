@@ -8,6 +8,24 @@ This project uses a simple versioning approach while it is still in early produc
 - Minor version: new features or significant refactors.
 - Major version: breaking changes for installation, configuration or customer deployments.
 
+## 1.2.5 (2026-12-28)
+
+### Fixed
+
+- The joystick zoom no longer needs a second press. A VISCA absolute zoom is
+  acknowledged while the lens is still travelling, and the position read at that
+  moment is an intermediate value, so the zoom ring snapped back and the press
+  looked ignored. The observation now waits 1500 ms for the lens to settle and
+  reads once, keeping the operator's intent on the ring until then; a camera
+  switch, a new zoom, a closed session or a shutdown during the wait cancels the
+  read.
+- The session save receipt at the bottom of the screen no longer stays for the
+  whole session. A healthy receipt retires itself after a few seconds and can be
+  hidden by clicking it; a failed or unavailable save keeps its place and cannot
+  be clicked away. The receipt shows the local clock time instead of a fixed
+  `UTC` suffix, so it matches the clock in the room; the UTC instant stays in the
+  logs.
+
 ## Unreleased
 
 ### Added

@@ -48,6 +48,7 @@ release.set()
 for _ in range(100):
     app.processEvents(); time.sleep(.005)
     if not panel._zoom_dispatcher._running: break
+panel._zoom_settle_timer.timeout.emit()
 if context == 'same':
     p.invalidate_zoom.assert_called_once_with(1)
     w._refresh_zoom.assert_called_once()
