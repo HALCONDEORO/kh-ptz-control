@@ -37,7 +37,7 @@ system or deploying ATEM support.
 ## Draw the room's layout
 
 Six steps, each with the picture of the control to touch. Every picture is the
-real editor on a scratch layout with invented seats; no hall's own data appears
+real editor on a scratch layout with invented seats; no venue's own data appears
 in them.
 
 ### First, get the editor onto the appliance
@@ -69,9 +69,10 @@ back to a named tag. The full procedure is in
 ### The six steps
 
 **1. Close the operator session, then open the editor.** Settings → Data tab →
-**Edit hall layout…**. The button refuses while an operator session is open.
+the layout editor button, the green one marked 1 in the picture. The button
+refuses while an operator session is open.
 
-![Step 1: the Edit hall layout button in the Data tab](docs/screenshots/guide-1-settings.png)
+![Step 1: the layout editor button in the Data tab](docs/screenshots/guide-1-settings.png)
 
 **2. Open the address it gives you.** In the browser on the appliance itself,
 not from another computer on the network, and sign in with the administrator
