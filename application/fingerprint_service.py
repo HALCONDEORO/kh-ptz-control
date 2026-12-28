@@ -6,7 +6,7 @@
 # Generates a stable, safe fingerprint of the current installation state.
 # Same state → same fingerprint. Secrets are excluded from all hashes and output.
 #
-# See docs/RUNTIME_PATH_CONTRACT.md and docs/SUPPORT_BUNDLE_CONTRACT.md.
+# See docs/build/RUNTIME_PATH_CONTRACT.md and docs/install/SUPPORT_BUNDLE_CONTRACT.md.
 
 from __future__ import annotations
 

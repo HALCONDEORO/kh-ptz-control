@@ -23,7 +23,7 @@
 #   /var/log/khptz/      logs         (khptz:khptz)
 #   /var/backups/khptz/  backups      (khptz:khptz)
 #
-# See docs/RUNTIME_PATH_CONTRACT.md for full path ownership contract.
+# See docs/build/RUNTIME_PATH_CONTRACT.md for full path ownership contract.
 #
 # Safety rules:
 #   - Idempotent: safe to run more than once.
@@ -218,7 +218,7 @@ fi
 
 if [[ "${DEV_MODE}" == "false" && "${CHECK_MODE}" == "false" ]] \
     && [[ -e "${DATA_DIR}/admin.enc" || -L "${DATA_DIR}/admin.enc" ]]; then
-    error "Legacy admin secret requires an offline privileged reset; see docs/HARDENING2.md. Installation aborted before changes."
+    error "Legacy admin secret requires an offline privileged reset; see docs/build/HARDENING2.md. Installation aborted before changes."
 fi
 
 require_pyqt5
@@ -256,7 +256,7 @@ if [[ "${CHECK_MODE}" == "true" ]]; then
     _py_major="$("${PYTHON_BIN}" -c 'import sys; print(sys.version_info.major)')"
     _py_minor="$("${PYTHON_BIN}" -c 'import sys; print(sys.version_info.minor)')"
     # Two supported targets: 3.9.2 (Bullseye legacy) and 3.11 (Bookworm
-    # installation target, container-rehearsed). See docs/RPI_RUNTIME_BASELINE.md.
+    # installation target, container-rehearsed). See docs/install/RPI_RUNTIME_BASELINE.md.
     if [[ "${_py_major}" -eq 3 && "${_py_minor}" -eq 9 ]]; then
         _chk_pass "Python ${PYTHON_VERSION} (3.9.x — supported legacy target: Bullseye 3.9.2)"
     elif [[ "${_py_major}" -eq 3 && "${_py_minor}" -eq 11 ]]; then
@@ -307,7 +307,7 @@ if [[ "${CHECK_MODE}" == "true" ]]; then
     # Desktop session type (product installs only). Both GUI launchers force
     # QT_QPA_PLATFORM=xcb on DISPLAY=:0, so they need an X11 session. Bookworm
     # and Trixie boot to Wayland (wayfire/labwc) by default; there the screen
-    # stays dark even when every other check passes. docs/INSTALL_RPI.md
+    # stays dark even when every other check passes. docs/install/INSTALL_RPI.md
     # requires switching to X11 before installing — enforce it at the gate
     # rather than discovering it at the first boot on site.
     if [[ "${DEV_MODE}" != "true" ]]; then
@@ -443,7 +443,7 @@ else
     # requirements-rpi.txt currently carries only comments; only install when it
     # lists a real requirement. Testing with `-s` (size > 0) would be true for a
     # comment-only file and would run pip3 on every product install — and pip3
-    # is deliberately NOT a product-mode prerequisite (docs/INSTALL_RPI.md does
+    # is deliberately NOT a product-mode prerequisite (docs/install/INSTALL_RPI.md does
     # not install python3-pip), so under `set -e` that aborted the install after
     # the service user and directories existed but before the app was copied.
     info "Python dependencies: using apt-installed packages (product mode)."
@@ -493,7 +493,7 @@ RSYNC_EXCLUDES=(
 # ── Pre-update backup (product re-deploys only) ──────────────────────────────
 #
 # Config (CONFIG_DIR) and runtime data (DATA_DIR) live outside INSTALL_DIR
-# (see docs/RUNTIME_PATH_CONTRACT.md), but the deploy below replaces the whole
+# (see docs/build/RUNTIME_PATH_CONTRACT.md), but the deploy below replaces the whole
 # installed tree. Before ANY quiescing or copying, take the same
 # manifest-based config/data archive `khptz backup` produces everywhere else
 # (same invocation as rollback.sh step 1) so an update always leaves a copy of
@@ -629,7 +629,7 @@ elif [[ "${DEV_MODE}" == "false" ]]; then
     # files from the newer release behind, so the running install would be a
     # mix of two versions. Safe here because /opt/khptz holds only application
     # code: config, data, logs and backups all live outside it (see
-    # docs/RUNTIME_PATH_CONTRACT.md), so nothing customer-owned can be deleted.
+    # docs/build/RUNTIME_PATH_CONTRACT.md), so nothing customer-owned can be deleted.
     # The one exception, sim_mode's state files, are excluded above.
     info "Installing application to ${INSTALL_DIR} (exact mirror of this release)..."
     rsync -a --delete "${RSYNC_EXCLUDES[@]}" "${REPO_ROOT}/" "${INSTALL_DIR}/"
@@ -1211,4 +1211,4 @@ else
 fi
 info ""
 warn "VALIDATION REQUIRED: test this installation on a real Raspberry Pi."
-warn "See docs/INSTALL_RPI.md and the RC checklist."
+warn "See docs/install/INSTALL_RPI.md and the RC checklist."

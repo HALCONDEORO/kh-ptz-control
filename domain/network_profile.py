@@ -7,7 +7,7 @@
 # Does not store credentials or secrets.
 # Existing installs without network profile data load safely (all fields optional).
 #
-# See docs/NETWORK_ARCHITECTURE.md.
+# See docs/install/NETWORK_ARCHITECTURE.md.
 
 from __future__ import annotations
 
@@ -183,7 +183,7 @@ _FLAT_NETWORK_WARNING = (
 
 _FLAT_NETWORK_ACTION = (
     "Configure a dedicated AV VLAN and set network.profile: isolated_av_vlan in config.yaml. "
-    "See docs/NETWORK_ARCHITECTURE.md."
+    "See docs/install/NETWORK_ARCHITECTURE.md."
 )
 
 

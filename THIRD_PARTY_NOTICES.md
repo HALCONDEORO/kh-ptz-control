@@ -37,11 +37,11 @@ image and does not validate a real switcher.
 
 - [Upstream package](https://pypi.org/project/PyATEMMax/1.0b9/)
 - [Project](https://github.com/clvLabs/PyATEMMax)
-- [Inspected archive and digest](docs/ATEM_DEPENDENCY_DECISION.md)
+- [Inspected archive and digest](docs/build/ATEM_DEPENDENCY_DECISION.md)
 
 Missing PyATEMMax disables the ATEM integration; it is not required for the
 camera-only path. Follow the dependency, licensing and hardware gates in
-[ATEM_DEPENDENCY_DECISION.md](docs/ATEM_DEPENDENCY_DECISION.md) before enabling it.
+[ATEM_DEPENDENCY_DECISION.md](docs/build/ATEM_DEPENDENCY_DECISION.md) before enabling it.
 
 ## Before sharing an installed system or image
 

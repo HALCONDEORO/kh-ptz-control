@@ -14,4 +14,4 @@ system or image. No licence or copyright ownership is changed by this notice.
 Installations can store camera addresses, schedules and optional seat names on
 the site's own Raspberry Pi. Keep site data out of source repositories and
 reusable images. Review exports, backups and support bundles before sharing them;
-see [docs/PRIVACY_NOTES.md](docs/PRIVACY_NOTES.md).
+see [docs/operate/PRIVACY_NOTES.md](docs/operate/PRIVACY_NOTES.md).

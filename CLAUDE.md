@@ -70,7 +70,7 @@ The product must stay reliable for offline-first customer installations. It runs
 
 ## Architecture rules (ADRs)
 
-Formal ADRs live in `docs/ARCHITECTURE_DECISIONS.md`. Short form:
+Formal ADRs live in `docs/build/ARCHITECTURE_DECISIONS.md`. Short form:
 
 **ADR-001 — UI never calls VISCA/hardware directly.**
 All camera intent flows: `UI → ApplicationController → service → CameraPort → adapter → ptz/visca`.
@@ -153,7 +153,7 @@ Tests run with `KHPTZ_DATA_DIR` pointing to `.pytest-runtime/data/` (set in `con
 
 `RuntimePathResolver` → `load_config` → validate config/layout → `build_app_context` (bootstrap) → `AsyncEventBus.start` → build ports/adapters → startup diagnostics → build UI from `AppContext` → decide Ready/Warning/Blocked → wait for operator action.
 
-Session MUST NOT start automatically on boot. See `docs/LIFECYCLE_CONTRACT.md`.
+Session MUST NOT start automatically on boot. See `docs/build/LIFECYCLE_CONTRACT.md`.
 
 ---
 
@@ -234,7 +234,7 @@ A task is done when:
 - Migration and recovery considered for config/data changes.
 - Backup and rollback safety considered for installer/restore changes.
 
-Full checklist: `docs/DEFINITION_OF_DONE.md`.
+Full checklist: `docs/build/DEFINITION_OF_DONE.md`.
 
 ---
 
@@ -273,13 +273,13 @@ Report:
 
 | Doc | Purpose |
 |---|---|
-| `docs/ARCHITECTURE.md` | Layer rules and forbidden imports |
-| `docs/ARCHITECTURE_DECISIONS.md` | Formal ADRs |
-| `docs/COMMAND_EVENT_POLICY.md` | When to use commands vs events |
-| `docs/LIFECYCLE_CONTRACT.md` | Startup/shutdown order and ownership |
-| `docs/RUNTIME_PATH_CONTRACT.md` | Path layout, ownership and migration |
-| `docs/DEFINITION_OF_DONE.md` | Full DoD checklist |
-| `docs/RELEASE_CHECKLIST.md` | Pre-release/install safety checklist |
-| `docs/ROADMAP.md` | Delivery phases and MVP status |
-| `docs/BACKUP_RESTORE_CONTRACT.md` | Backup/restore safety rules |
+| `docs/build/ARCHITECTURE.md` | Layer rules and forbidden imports |
+| `docs/build/ARCHITECTURE_DECISIONS.md` | Formal ADRs |
+| `docs/build/COMMAND_EVENT_POLICY.md` | When to use commands vs events |
+| `docs/build/LIFECYCLE_CONTRACT.md` | Startup/shutdown order and ownership |
+| `docs/build/RUNTIME_PATH_CONTRACT.md` | Path layout, ownership and migration |
+| `docs/build/DEFINITION_OF_DONE.md` | Full DoD checklist |
+| `docs/install/RELEASE_CHECKLIST.md` | Pre-release/install safety checklist |
+| `docs/build/ROADMAP.md` | Delivery phases and MVP status |
+| `docs/install/BACKUP_RESTORE_CONTRACT.md` | Backup/restore safety rules |
 | `docs/STATE_OWNERSHIP_AUDIT.md` | Where each piece of state lives |

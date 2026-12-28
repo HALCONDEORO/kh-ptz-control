@@ -391,7 +391,7 @@ for _secret in /var/lib/khptz/password.enc /etc/khptz/secrets/admin.enc; do
         _secret_findings=$((_secret_findings + 1))
     fi
 done
-[[ ${_secret_findings} -eq 0 ]] || say "         inspect secret ownership and permissions; see docs/HARDENING2.md"
+[[ ${_secret_findings} -eq 0 ]] || say "         inspect secret ownership and permissions; see docs/build/HARDENING2.md"
 
 # ── Boot journal: the errors #890 says must not return ───────────────────────
 

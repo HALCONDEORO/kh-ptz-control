@@ -83,7 +83,7 @@ jobs:
       # Neither this nor the SBOM step can turn that failure into success.
       - name: "[7/11] Checklist decision gate (NOT_TESTED never counts as pass)"
         if: ${{ !cancelled() }}
-        run: python3 scripts/check_release_readiness.py docs/RELEASE_READINESS_CHECKLIST.md
+        run: python3 scripts/check_release_readiness.py docs/install/RELEASE_READINESS_CHECKLIST.md
 
       # Collect independent SBOM evidence even when the decision gate blocks.
       # This does not neutralize prior failures: the job remains failed.

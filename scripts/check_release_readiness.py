@@ -5,7 +5,7 @@
 # checklist (#520/#452: NOT_TESTED must never count as a pass)
 #
 # Usage:
-#   python3 scripts/check_release_readiness.py [docs/RELEASE_READINESS_CHECKLIST.md]
+#   python3 scripts/check_release_readiness.py [docs/install/RELEASE_READINESS_CHECKLIST.md]
 #
 # What it checks: the internal consistency of the CURRENT candidate record
 # (the region between the "## Current candidate" heading and the archived
@@ -131,7 +131,7 @@ def _rows(
 
 
 def main(argv: list[str]) -> int:
-    path = Path(argv[1]) if len(argv) > 1 else Path("docs/RELEASE_READINESS_CHECKLIST.md")
+    path = Path(argv[1]) if len(argv) > 1 else Path("docs/install/RELEASE_READINESS_CHECKLIST.md")
     try:
         text = path.read_text(encoding="utf-8")
     except OSError as exc:

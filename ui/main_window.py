@@ -363,7 +363,7 @@ class MainWindow(QMainWindow, CameraDisplayMixin, AtemOperationalMixin):
         # Producción: ofrecer encender las cámaras al arrancar. El contrato de
         # ciclo de vida prohíbe el arranque AUTOMÁTICO de sesión en boot, pero
         # permite explícitamente una acción de operador vía diálogo confirmado
-        # (ver docs/LIFECYCLE_CONTRACT.md). Solo se enciende si el operador acepta.
+        # (ver docs/build/LIFECYCLE_CONTRACT.md). Solo se enciende si el operador acepta.
         self._maybe_prompt_power_on()
 
     def _maybe_prompt_power_on(self) -> None:

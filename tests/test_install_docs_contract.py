@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_install_guides_use_desktop_user_and_readiness_wrapper():
-    for name in ("README.md", "docs/INSTALL_RPI.md", "docs/INSTALL_RPI_ES.md"):
+    for name in ("README.md", "docs/install/INSTALL_RPI.md", "docs/install/INSTALL_RPI_ES.md"):
         text = (ROOT / name).read_text()
         assert 'install_khptz_rpi.sh --wizard-user "$USER" --check' in text
         assert '--wizard-user khptz' not in text
@@ -13,8 +13,8 @@ def test_install_guides_use_desktop_user_and_readiness_wrapper():
 
 
 def test_guides_do_not_claim_pi5_bullseye_or_silent_validator():
-    baseline = (ROOT / "docs/RPI_RUNTIME_BASELINE.md").read_text()
-    guide = (ROOT / "docs/INSTALL_RPI.md").read_text()
+    baseline = (ROOT / "docs/install/RPI_RUNTIME_BASELINE.md").read_text()
+    guide = (ROOT / "docs/install/INSTALL_RPI.md").read_text()
     assert "Requires Bookworm 64-bit (not Bullseye)" in baseline
     assert "Tested target for MVP" not in baseline
     assert "creates a report directory" in guide
@@ -22,13 +22,13 @@ def test_guides_do_not_claim_pi5_bullseye_or_silent_validator():
 
 
 def test_simulation_commands_use_existing_module_path():
-    guide = (ROOT / "docs/INSTALL_RPI.md").read_text()
+    guide = (ROOT / "docs/install/INSTALL_RPI.md").read_text()
     assert "python3 sim_mode.py" not in guide
     assert (ROOT / "adapters/sim_mode.py").is_file()
 
 
 def _uninstall_section() -> str:
-    text = (ROOT / "docs/UPDATE_ROLLBACK.md").read_text()
+    text = (ROOT / "docs/install/UPDATE_ROLLBACK.md").read_text()
     start = text.find("## Uninstalling")
     assert start != -1, "no uninstall section"
     end = text.find("\n## ", start + 1)
@@ -119,7 +119,7 @@ def test_uninstall_code_only_variant_warns_about_dangling_entries():
 
 
 def test_golden_image_uses_product_install_flow():
-    text = (ROOT / "docs/RPI_GOLDEN_IMAGE.md").read_text()
+    text = (ROOT / "docs/install/RPI_GOLDEN_IMAGE.md").read_text()
     assert "HALCONDEORO/kh-ptz-control.git" in text
     assert "legacy-ptz-controller" not in text
     assert 'install_khptz_rpi.sh --wizard-user "$USER" --check' in text
@@ -144,8 +144,8 @@ def test_offline_install_preparation_is_documented():
     (the wizard apt-installs it later, which breaks offline). The session
     check must inspect Name/Active/Type like the golden-image checklist, and
     the offline guarantee must be scoped to the stock product."""
-    en = (ROOT / "docs/INSTALL_RPI.md").read_text()
-    es = (ROOT / "docs/INSTALL_RPI_ES.md").read_text()
+    en = (ROOT / "docs/install/INSTALL_RPI.md").read_text()
+    es = (ROOT / "docs/install/INSTALL_RPI_ES.md").read_text()
     assert "## Sites without internet access (offline installs)" in en
     start = en.index("## Sites without internet access")
     end = en.index("## 1. Choose the reviewed build")
@@ -173,8 +173,8 @@ def test_dark_screen_troubleshooting_names_the_wayland_remedy():
     check first, not a proven frequency claim. Both guides must point at the
     session-type check (Name/Active/Type) and the raspi-config X11 remedy,
     without claiming unmerged tooling already logs it."""
-    en = (ROOT / "docs/INSTALL_RPI.md").read_text()
-    es = (ROOT / "docs/INSTALL_RPI_ES.md").read_text()
+    en = (ROOT / "docs/install/INSTALL_RPI.md").read_text()
+    es = (ROOT / "docs/install/INSTALL_RPI_ES.md").read_text()
     start = en.find("### The GUI never appears after login (dark screen)")
     assert start != -1
     section = en[start:start + 1100]
@@ -191,7 +191,7 @@ def test_dark_screen_troubleshooting_names_the_wayland_remedy():
 def test_update_guide_requires_explicit_off_device_backup():
     """install.sh now takes the pre-update backup automatically: the guide must
     say so, name the guard flag, and still require a copy off the Pi."""
-    text = (ROOT / "docs/UPDATE_ROLLBACK.md").read_text()
+    text = (ROOT / "docs/install/UPDATE_ROLLBACK.md").read_text()
     before = text[text.index("## Before any update"):text.index("## Rollback")]
     assert "`runtime/installer/install.sh` creates a pre-update backup automatically" in before
     assert "install-state.env" in before

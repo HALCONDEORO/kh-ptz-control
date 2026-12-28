@@ -287,7 +287,7 @@ class TestProductModePipGuard:
 
     def test_current_requirements_rpi_has_no_pip_requirements(self):
         """If this ever fails, product installs now genuinely need pip3 and
-        docs/INSTALL_RPI.md must add python3-pip to the apt line."""
+        docs/install/INSTALL_RPI.md must add python3-pip to the apt line."""
         text = (REPO_ROOT / "requirements-rpi.txt").read_text(encoding="utf-8")
         real = [
             line for line in text.splitlines()

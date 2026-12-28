@@ -16,7 +16,7 @@ Release-candidate QA and Raspberry Pi hardware validation remain before customer
 
 - Do not commit directly to `main`.
 - Work from a GitHub issue or focused task whenever possible.
-- Before implementing an issue, confirm it satisfies `docs/DEFINITION_OF_READY.md`.
+- Before implementing an issue, confirm it satisfies `docs/build/DEFINITION_OF_READY.md`.
 - Keep changes small enough to review.
 - Do not create broad refactors unless the issue explicitly asks for them.
 - Do not add new dependencies without a clear reason in the PR body.

@@ -13,11 +13,11 @@
 
 # KH PTZ Control
 
-[One-page install checklist](QUICKSTART.md) · [Project website](https://halcondeoro.github.io/kh-ptz-control/) · [Install](#install) · [Operator guide](docs/OPERATOR_GUIDE.md) · [Troubleshooting](#camera-troubleshooting)
+[One-page install checklist](QUICKSTART.md) · [Project website](https://halcondeoro.github.io/kh-ptz-control/) · [Install](#install) · [Operator guide](docs/operate/OPERATOR_GUIDE.md) · [Troubleshooting](#camera-troubleshooting)
 
 The live website follows the install, use and help path. Optional ATEM and
 architecture details are folded after help. See [local preview and publication
-notes](docs/PAGES.md).
+notes](docs/build/PAGES.md).
 
 Touchscreen control of VISCA-over-IP PTZ cameras on a Raspberry Pi. The operator
 taps a seat on a visual auditorium layout to recall its saved framing, with
@@ -31,7 +31,7 @@ and a successful install do not replace validating both cameras, saved framing, 
 recovery on your own equipment. The original application code is
 MIT-licensed. Required GUI dependencies and optional components have separate
 licences; see [third-party notices](THIRD_PARTY_NOTICES.md) and the
-[ATEM dependency gate](docs/ATEM_DEPENDENCY_DECISION.md) before sharing an installed
+[ATEM dependency gate](docs/build/ATEM_DEPENDENCY_DECISION.md) before sharing an installed
 system or deploying ATEM support.
 
 ## Screenshots
@@ -47,10 +47,10 @@ physical installation.
 
 | Your task | Read first | What to check |
 | --- | --- | --- |
-| Install a Raspberry Pi | [Installation guide](docs/INSTALL_RPI.md) | Desktop and X11 ready, readiness PASS, wizard, physical rehearsal |
-| Operate the cameras | [Operator guide](docs/OPERATOR_GUIDE.md) | Selected camera and session, CALL vs SET, STOP and physical fallback |
+| Install a Raspberry Pi | [Installation guide](docs/install/INSTALL_RPI.md) | Desktop and X11 ready, readiness PASS, wizard, physical rehearsal |
+| Operate the cameras | [Operator guide](docs/operate/OPERATOR_GUIDE.md) | Selected camera and session, CALL vs SET, STOP and physical fallback |
 | Diagnose a problem | [Troubleshooting](#camera-troubleshooting) | Preserve logs and backups; stop the GUI before standalone diagnostics |
-| Understand the code | [Architecture](docs/ARCHITECTURE.md) | Presentation, use cases, domain, adapters and runtime boundaries |
+| Understand the code | [Architecture](docs/build/ARCHITECTURE.md) | Presentation, use cases, domain, adapters and runtime boundaries |
 
 ## What it does
 
@@ -78,7 +78,7 @@ physical installation.
 - **Editable seat layout (test preview).** A native Qt editor and a loopback web
   editor sandbox adapt the seat plan to rooms with different layouts. They run
   from an explicit sandbox launcher with no production activation, no LAN exposure
-  and no camera commands; see [the staged plan](docs/WEB_LAYOUT_EDITOR_PLAN.md).
+  and no camera commands; see [the staged plan](docs/build/WEB_LAYOUT_EDITOR_PLAN.md).
 
 ![Current operator screen in local simulation, with the repository background and no personal names or device addresses](docs/site/operator.webp)
 
@@ -124,8 +124,8 @@ simulator, so they show the simulator state, not the state of the installed syst
   - **Pi 4 / Bullseye (Debian 11) 64-bit with Python 3.9.2** - the legacy baseline,
     still supported. Trixie is not validated.
 
-  See [docs/INSTALL_RPI.md](docs/INSTALL_RPI.md) and
-  [docs/RPI_RUNTIME_BASELINE.md](docs/RPI_RUNTIME_BASELINE.md).
+  See [docs/install/INSTALL_RPI.md](docs/install/INSTALL_RPI.md) and
+  [docs/install/RPI_RUNTIME_BASELINE.md](docs/install/RPI_RUNTIME_BASELINE.md).
 - A touchscreen (the UI is designed for touch) and network access to the cameras.
 - One or two VISCA-over-IP PTZ cameras (designed for common AV/PTZ heads; not yet
   universally validated across camera models).
@@ -183,8 +183,8 @@ and autostart session. Follow its output: reboot and log into the desktop, or ru
 `khptz setup` there. The wizard collects room details, camera addresses and login settings. Follow the prompts; do not use a default password.
 
 The full guide — prerequisites, validation, backup/restore, rollback and
-troubleshooting — is [docs/INSTALL_RPI.md](docs/INSTALL_RPI.md).
-New to the project? Follow the [installation checklist](docs/INSTALL_TODAY_ES.md)
+troubleshooting — is [docs/install/INSTALL_RPI.md](docs/install/INSTALL_RPI.md).
+New to the project? Follow the [installation checklist](docs/historical/INSTALL_TODAY_ES.md)
 for equipment checks, installation and handover.
 
 ### Try it without cameras
@@ -215,7 +215,7 @@ it is a different mechanism. Do not use it on a working installation.
 2. Use **CALL** to recall framing. Use **SET** only when you intend to overwrite
    the camera's saved position, with the required access and confirmation.
    Test each stored position outside a live meeting, with someone watching the
-   physical result. See [CALL/SET](docs/CALL_SET_CONTRACT.md).
+   physical result. See [CALL/SET](docs/build/CALL_SET_CONTRACT.md).
 3. Treat a green connection indicator as transport information. Queue admission
    is not a physical motion confirmation. A timeout or failed save is not success;
    do not repeatedly press SET to make the indicator change.
@@ -227,7 +227,7 @@ it is a different mechanism. Do not use it on a working installation.
    fallback available without admin access. STOP ALL requests stops for configured cameras even
    without an active session; a failure notice means a camera may still be moving.
    Confirm the physical result. Safety Reset is a service contract, not a verified
-   GUI control. Read the [safety contracts and limits](docs/OPERATOR_GUIDE.md).
+   GUI control. Read the [safety contracts and limits](docs/operate/OPERATOR_GUIDE.md).
    Use the venue's physical fallback rather than assuming software STOP arrived.
 
 VISCA presets are stored in camera memory. `chairman_presets.json` maps names to
@@ -247,9 +247,9 @@ Manual switching and automation have their own role and safety rules. Keep
 automatic switching disabled until its safety review passes. PyATEMMax 1.0b9 is a
 pinned prerelease technical baseline with GPL licence terms, not distribution
 approval or a hardware compatibility guarantee. Review the
-[dependency decision and release gates](docs/ATEM_DEPENDENCY_DECISION.md),
+[dependency decision and release gates](docs/build/ATEM_DEPENDENCY_DECISION.md),
 [third-party notices](THIRD_PARTY_NOTICES.md) and
-[ATEM installation guide](docs/ATEM_INSTALLATION.md) before deployment.
+[ATEM installation guide](docs/install/ATEM_INSTALLATION.md) before deployment.
 
 ## Update and rollback
 
@@ -263,7 +263,7 @@ copy, not the place to run `git pull`.
 2. Close the GUI cleanly. Stop the installed GUI unit: the system service or the
    desktop user's service, according to the installation mode. Do not start both.
 3. In the source checkout, fetch and select the approved build, then use the
-   [installation wrapper](docs/INSTALL_RPI.md#install-the-runtime-service).
+   [installation wrapper](docs/install/INSTALL_RPI.md#install-the-runtime-service).
    Preserve the desktop user and GUI mode. Do not update a live system with an
    unreviewed `main` checkout or repair permissions with recursive `chmod`/`chown`.
 4. Before reopening the GUI, run `khptz verify-install`. With the GUI stopped,
@@ -283,7 +283,7 @@ sudo bash /opt/khptz/runtime/installer/rollback.sh
 ```
 
 Rollback re-deploys code from the retained source checkout. It is not the same as
-restoring a data backup. Use [Update and rollback](docs/UPDATE_ROLLBACK.md) for
+restoring a data backup. Use [Update and rollback](docs/install/UPDATE_ROLLBACK.md) for
 explicit `--source` / `--to` targets and GUI-mode details. Do not restore an old
 layout or reset the setup wizard merely to undo a code update.
 
@@ -298,20 +298,20 @@ before sharing anything publicly.
 | Camera 1 or 2 flickers between connected and disconnected | Check for another GUI/controller and verify the configured endpoint. Stop the session safely before opening new network probes. Check cable, switch port, camera power and whether the camera accepts only one TCP client. A green badge alone does not prove a completed command. |
 | `Connection refused`, empty response or ACK without completion | Refused means the connection was rejected, not that the requested movement completed. Check the endpoint, camera listener and competing controllers. Keep the bytes and timestamps; do not loop reconnects or raise timeouts blindly. |
 | A white seat grid or disappearing controls after tapping a seat | Preserve logs and note camera, session state, CALL/SET mode and action. Check for a Python traceback and a simultaneous camera-state change. Do not erase the layout, overwrite presets or run Repair as a guess. |
-| GUI missing or dark after desktop login | Check which GUI service owns the window and whether the desktop session is X11. See the [dark-screen checklist](docs/INSTALL_RPI.md#the-gui-never-appears-after-login-dark-screen). Do not start a second GUI to cover a failed one. |
+| GUI missing or dark after desktop login | Check which GUI service owns the window and whether the desktop session is X11. See the [dark-screen checklist](docs/install/INSTALL_RPI.md#the-gui-never-appears-after-login-dark-screen). Do not start a second GUI to cover a failed one. |
 | Address or preset changes disappear after restart | Check whether the UI reported a save failure. Preserve `config.yaml`, any runtime camera override and preset mapping backups. Do not make `/etc/khptz` writable to bypass a failed save. |
 
 A field response can contain a direct-IP ACK followed by an addressed completion,
 for example `9041ff` + `a051ff`, or `9042ff` + `a052ff`. Preserve the complete byte
 sequence, not just the ACK. These examples are not a rule that any two frames
 prove success: address, command socket, terminal error and timeout still matter.
-See [camera command results](docs/CAMERA_COMMAND_RESULTS.md).
+See [camera command results](docs/operate/CAMERA_COMMAND_RESULTS.md).
 
 `khptz verify-install` checks installation state without hardware access.
 By contrast, do not run `khptz cameras` or `khptz doctor` alongside a live GUI:
 these standalone diagnostics can open additional camera connections. Stop the
 GUI first and arrange a safe test window. A support bundle is sanitized, but
-review it before sharing; see [support bundle scope](docs/SUPPORT_BUNDLE_CONTRACT.md).
+review it before sharing; see [support bundle scope](docs/install/SUPPORT_BUNDLE_CONTRACT.md).
 
 For system GUI installations:
 
@@ -330,7 +330,7 @@ journalctl --user -u khptz-gui.service -n 100 --no-pager
 ```
 
 Do not post raw logs without checking them for private information. For the
-longer checklist, start at [installation troubleshooting](docs/INSTALL_RPI.md).
+longer checklist, start at [installation troubleshooting](docs/install/INSTALL_RPI.md).
 
 ## Repository map
 
@@ -352,16 +352,16 @@ Keep application code separate from configuration and recorded site data:
 Product installs keep configuration in `/etc/khptz`, runtime data in
 `/var/lib/khptz`, logs in `/var/log/khptz` and backups in `/var/backups/khptz`.
 Do not move these into the source checkout. See the
-[documentation index](docs/DOCS_INDEX.md), [architecture](docs/ARCHITECTURE.md) and
-[runtime path contract](docs/RUNTIME_PATH_CONTRACT.md) before reorganizing code.
+[documentation index](docs/DOCS_INDEX.md), [architecture](docs/build/ARCHITECTURE.md) and
+[runtime path contract](docs/build/RUNTIME_PATH_CONTRACT.md) before reorganizing code.
 
 ## Status
 
 Installed and validated by the maintainer; development continues. Stop the GUI before
 standalone camera diagnostics; do not run a second controller against live cameras.
 Rehearse safely, validate the physical equipment, and record results in
-`docs/MVP_VALIDATION_REPORT.md`. Simulation is not physical validation. See
-[docs/ROADMAP.md](docs/ROADMAP.md) for what comes next.
+`docs/historical/MVP_VALIDATION_REPORT.md`. Simulation is not physical validation. See
+[docs/build/ROADMAP.md](docs/build/ROADMAP.md) for what comes next.
 
 ## Contributing
 
@@ -380,6 +380,6 @@ terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 The responsive English website lives at [`docs/index.html`](docs/index.html),
 with static assets in `docs/site/`. It covers installation, operation, ATEM,
 architecture and troubleshooting without external scripts or analytics.
-See [the Pages guide](docs/PAGES.md) for local preview and the separate
+See [the Pages guide](docs/build/PAGES.md) for local preview and the separate
 administrator approval needed to publish it. This documentation change does not
 activate GitHub Pages or change repository permissions.

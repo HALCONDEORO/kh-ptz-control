@@ -6,7 +6,7 @@
 # MaintenanceStatus persistence, overdue detection, and installability risk scoring.
 # Does not enforce payment or licence by itself.
 #
-# See docs/RUNTIME_PATH_CONTRACT.md.
+# See docs/build/RUNTIME_PATH_CONTRACT.md.
 
 from __future__ import annotations
 

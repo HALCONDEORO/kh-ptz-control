@@ -22,7 +22,7 @@ This project uses a simple versioning approach while it is still in early produc
 - An optional daily auto-update (`khptz-autoupdate.timer`, 03:30 with up to 30
   minutes of jitter) that runs the same gate and the same cycle. It is off
   unless the operator switches it on, and the button does not depend on it.
-  The trust rules are documented in `docs/AUTOUPDATE.md`.
+  The trust rules are documented in `docs/install/AUTOUPDATE.md`.
 
 ### Fixed
 
@@ -431,7 +431,7 @@ this release is not pilot-ready until those checks are recorded.
 First supervised-installation candidate. Automatic tests and container
 installer rehearsals do not validate Pi/ARM hardware, the touch screen, real
 systemd or physical cameras: this release is `not pilot-ready` until the
-supervised install records its results in `docs/MVP_VALIDATION_REPORT.md`.
+supervised install records its results in `docs/historical/MVP_VALIDATION_REPORT.md`.
 
 ### Added
 
@@ -443,9 +443,9 @@ supervised install records its results in `docs/MVP_VALIDATION_REPORT.md`.
   FIFOs and temporary writes use unique `O_EXCL` files; the wizard rollback
   tracks the protected admin store; the acceptance validator checks
   `admin.enc` at its protected path.
-- **Supervised installation documentation (PR #128).** `docs/INSTALL_TODAY_ES.md`
+- **Supervised installation documentation (PR #128).** `docs/historical/INSTALL_TODAY_ES.md`
   checklist pins the exact reviewed commit for the supervised install;
-  `docs/INSTALL_RPI_ES.md` aligns the Spanish guide with the post-hardening
+  `docs/install/INSTALL_RPI_ES.md` aligns the Spanish guide with the post-hardening
   state.
 
 
@@ -510,9 +510,9 @@ supervised install records its results in `docs/MVP_VALIDATION_REPORT.md`.
   checkout cloned directly into the install directory is no longer rsynced onto
   itself.
 - Documentation updated for the deploy-artifact model and the on-device setup
-  flow: `README.md`, `docs/INSTALL_RPI.md` (new first-run setup section),
-  `docs/UPDATE_ROLLBACK.md`, `docs/RUNTIME_PATH_CONTRACT.md`,
-  `docs/RELEASE_CHECKLIST.md`, `docs/KNOWN_LIMITATIONS.md`. Corrected a stale
+  flow: `README.md`, `docs/install/INSTALL_RPI.md` (new first-run setup section),
+  `docs/install/UPDATE_ROLLBACK.md`, `docs/build/RUNTIME_PATH_CONTRACT.md`,
+  `docs/install/RELEASE_CHECKLIST.md`, `docs/operate/KNOWN_LIMITATIONS.md`. Corrected a stale
   README claim that a `config_dialog.py` architecture exception remained — the
   temporary-import exception budget is 0/0.
 
@@ -548,10 +548,10 @@ supervised install records its results in `docs/MVP_VALIDATION_REPORT.md`.
 
 ### Added
 
-- Added Architecture Decisions Record (`docs/ARCHITECTURE_DECISIONS.md`) — formal ADR entries for UI/hardware boundary, `ApplicationController`, `SessionService`, `CameraPort`, `AsyncEventBus` policy, data writes, `CommandResult` and startup idempotency (#692).
-- Added application lifecycle startup and shutdown contract (`docs/LIFECYCLE_CONTRACT.md`) — startup order, shutdown order, ownership table, failure states and invariants (#691).
+- Added Architecture Decisions Record (`docs/build/ARCHITECTURE_DECISIONS.md`) — formal ADR entries for UI/hardware boundary, `ApplicationController`, `SessionService`, `CameraPort`, `AsyncEventBus` policy, data writes, `CommandResult` and startup idempotency (#692).
+- Added application lifecycle startup and shutdown contract (`docs/build/LIFECYCLE_CONTRACT.md`) — startup order, shutdown order, ownership table, failure states and invariants (#691).
 - Added `OperationResult` contract and `OperationCode` taxonomy in `domain/supportability.py` — application-level result wrapper with severity and message (#733).
-- Added command vs event policy (`docs/COMMAND_EVENT_POLICY.md`) — workflow table and antipatterns for `ApplicationController` commands vs `AsyncEventBus` events (#690).
+- Added command vs event policy (`docs/build/COMMAND_EVENT_POLICY.md`) — workflow table and antipatterns for `ApplicationController` commands vs `AsyncEventBus` events (#690).
 - Added state ownership audit (`docs/STATE_OWNERSHIP_AUDIT.md`) — where each piece of state lives, runtime source of truth and duplication risks (#736).
 
 ### Changed
@@ -664,7 +664,7 @@ supervised install records its results in `docs/MVP_VALIDATION_REPORT.md`.
 
 - Added `NOTICE.md` with proprietary/confidential project notice.
 - Added `.github/pull_request_template.md` for safer pull request review.
-- Added `docs/KNOWN_LIMITATIONS.md` and linked it from the README.
+- Added `docs/operate/KNOWN_LIMITATIONS.md` and linked it from the README.
 
 ### Changed
 

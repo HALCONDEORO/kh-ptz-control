@@ -117,7 +117,7 @@ def render(snapshot: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default="HALCONDEORO/kh-ptz-control")
-    parser.add_argument("--map", type=Path, default=ROOT / "docs/ISSUE_BLOCKS_MAP.md")
+    parser.add_argument("--map", type=Path, default=ROOT / "docs/historical/ISSUE_BLOCKS_MAP.md")
     parser.add_argument("--refresh", action="store_true")
     args = parser.parse_args(argv)
     try:

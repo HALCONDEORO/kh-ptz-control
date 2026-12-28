@@ -4,7 +4,7 @@
 # domain/blackbox_event.py — Black box event schema for KH PTZ Control flight recorder (#487)
 #
 # Pure domain module: no I/O, no config loading, no external dependencies.
-# See docs/BLACK_BOX_SCHEMA.md for the full specification and retention policy.
+# See docs/operate/BLACK_BOX_SCHEMA.md for the full specification and retention policy.
 
 from __future__ import annotations
 
@@ -86,7 +86,7 @@ class BlackBoxEvent:
     """
     A single structured black box event.
 
-    Required fields mirror the schema defined in docs/BLACK_BOX_SCHEMA.md.
+    Required fields mirror the schema defined in docs/operate/BLACK_BOX_SCHEMA.md.
     All string values should be stable technical identifiers — no personal names.
     Secrets must never appear in any field; callers are responsible for redaction.
     """

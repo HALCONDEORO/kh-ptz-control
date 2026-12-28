@@ -3,7 +3,7 @@
 # Licensed under the MIT License. See LICENSE in the repository root.
 """Guardrail: the codebase must import on Python 3.9.2 (Raspberry Pi OS Bullseye).
 
-The supported runtime target is Python 3.9.2 (see docs/RPI_RUNTIME_BASELINE.md).
+The supported runtime target is Python 3.9.2 (see docs/install/RPI_RUNTIME_BASELINE.md).
 PEP 604 union annotations (``X | None``) are valid syntax on 3.9 but are
 *evaluated at import time* unless the module declares postponed annotation
 evaluation. On Python 3.9 that evaluation raises::

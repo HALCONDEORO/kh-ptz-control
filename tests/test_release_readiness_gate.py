@@ -175,7 +175,7 @@ class TestRealChecklist:
         findings (exit 1) - the record may fail; rows must never be edited
         to make the gate pass without re-verification evidence."""
         rc = readiness.main(
-            ["prog", str(REPO_ROOT / "docs" / "RELEASE_READINESS_CHECKLIST.md")]
+            ["prog", str(REPO_ROOT / "docs" / "install" / "RELEASE_READINESS_CHECKLIST.md")]
         )
         out = capsys.readouterr().out
         assert rc == 1

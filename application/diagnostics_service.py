@@ -476,7 +476,7 @@ class DiagnosticsService:
             "administrator secret private.",
             suggested_action=(
                 "Reinstall with --gui-mode system until verification moves "
-                "behind the privileged channel (see docs/KNOWN_LIMITATIONS.md)"
+                "behind the privileged channel (see docs/operate/KNOWN_LIMITATIONS.md)"
             ),
             category=CheckCategory.CONFIGURATION,
         )
@@ -692,7 +692,7 @@ class DiagnosticsService:
         Warn when the network profile is flat_lan or unknown.
 
         Does not block demo/development use — WARNING only, not FAIL.
-        See docs/NETWORK_ARCHITECTURE.md.
+        See docs/install/NETWORK_ARCHITECTURE.md.
         """
         if settings is None:
             return CheckResult(
@@ -716,7 +716,7 @@ class DiagnosticsService:
                 "network_profile",
                 Status.WARNING,
                 "Network profile not configured. "
-                "Add a 'network:' section to config.yaml — see docs/NETWORK_ARCHITECTURE.md.",
+                "Add a 'network:' section to config.yaml — see docs/install/NETWORK_ARCHITECTURE.md.",
                 suggested_action=flat_network_action(),
             )
 
