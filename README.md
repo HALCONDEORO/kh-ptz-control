@@ -34,6 +34,19 @@ licences; see [third-party notices](THIRD_PARTY_NOTICES.md) and the
 [ATEM dependency gate](docs/build/ATEM_DEPENDENCY_DECISION.md) before sharing an installed
 system or deploying ATEM support.
 
+## Draw the room's layout
+
+The seats on the operator screen are drawn on the appliance itself, without
+touching code. Settings → Data → the layout editor button, sign in
+with the administrator password in the browser window that opens, add and drag
+the seats, save, and close the window: the application reloads the room from the
+saved layout.
+
+![The layout editor with twelve invented seats](docs/screenshots/08-room-layout-editor.png)
+
+Step by step, with what the editor refuses to do and where the layout is stored:
+[Drawing the room layout](docs/operate/HALL_LAYOUT_EDITOR.md).
+
 ## Screenshots
 
 All images below come from the built-in simulator (local loopback cameras), not from a

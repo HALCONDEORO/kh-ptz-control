@@ -26,6 +26,9 @@ def build_data_tab(dialog, data_layout, mw, panel_layout):
     btn_layout.setToolTip('Add, move and rename seats (Administrator)')
     btn_layout.clicked.connect(lambda: open_layout_editor(mw, dialog))
     hall.addWidget(btn_layout)
+    hint = QLabel("Draws this hall's seats. End any operator session first; the application reloads the layout when you close the editor.")
+    hint.setWordWrap(True)
+    hall.addWidget(hint)
 
     layout = panel_layout(data_layout, 'Data Backup', badge_text='JSON · settings', badge_kind='muted')
 
