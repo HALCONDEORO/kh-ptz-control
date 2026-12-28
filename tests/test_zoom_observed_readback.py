@@ -35,7 +35,7 @@ def observed():
     try: w.ZoomSlider.setValue(23)
     finally: w._zoom_feedback = False
 w._refresh_zoom = Mock(side_effect=observed)
-w.ZoomSlider.setValue(77); w._zoom_timer.stop()  # the first intent is sent on press
+w.ZoomSlider.setValue(77); w._zoom_timer.stop(); w._zoom_timer.timeout.emit()
 assert entered.wait(1)
 assert w.ZoomValueLabel.text() == '77%'
 context = sys.argv[2]
