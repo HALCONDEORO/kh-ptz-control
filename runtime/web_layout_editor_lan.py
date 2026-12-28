@@ -15,7 +15,7 @@ from application.web_layout_editor import WebLayoutEditor
 from runtime.web_layout_editor import BoundedEditorServer, make_handler, prepare_workspace
 
 
-def build_lan_server(editor, *, address, port, certificate, private_key, authenticator):
+def build_lan_server(editor, *, address, port, certificate, private_key, authenticator, info=None):
     ip = ipaddress.ip_address(address)
     # No all-interface listener, DNS names, public interface or IPv6 in this phase.
     if ip.version != 4 or ip.is_unspecified or ip.is_multicast or not (ip.is_private or ip.is_link_local):
@@ -24,7 +24,7 @@ def build_lan_server(editor, *, address, port, certificate, private_key, authent
     context.minimum_version = ssl.TLSVersion.TLSv1_2
     context.load_cert_chain(str(certificate), str(private_key))
     origin = f"https://{address}:{port}"
-    handler = make_handler(editor, origin, authenticator=authenticator)
+    handler = make_handler(editor, origin, authenticator=authenticator, info=info)
     server = BoundedEditorServer((address, port), handler)
     # Handshake inside the bounded worker, never in the accept loop.
     server.tls_context = context
