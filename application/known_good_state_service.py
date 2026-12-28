@@ -6,7 +6,7 @@
 # Stores the last validated installation state and diffs it against current state.
 # Secrets are never stored or exposed. The known-good file contains only safe fields.
 #
-# See docs/RUNTIME_PATH_CONTRACT.md.
+# See docs/build/RUNTIME_PATH_CONTRACT.md.
 
 from __future__ import annotations
 

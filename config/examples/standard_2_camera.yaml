@@ -4,7 +4,7 @@
 # Do NOT commit real customer configs to the repository.
 # Copy this file to config.yaml and replace with real values before deploying.
 #
-# See docs/NETWORK_ARCHITECTURE.md for recommended IP plan.
+# See docs/install/NETWORK_ARCHITECTURE.md for recommended IP plan.
 
 site:
   name: "Example Venue B"

@@ -13,7 +13,7 @@ def test_atem_requirement_is_exact_prerelease_baseline():
 
 def test_atem_distribution_gate_is_not_a_hardware_or_licence_approval():
     root = Path(__file__).resolve().parents[1]
-    decision = (root / "docs/ATEM_DEPENDENCY_DECISION.md").read_text()
+    decision = (root / "docs/build/ATEM_DEPENDENCY_DECISION.md").read_text()
     assert "GNU GPL version 3" in decision
     assert "not an approval for customer distribution" in decision
     assert "hardware checks" in decision

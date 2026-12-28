@@ -26,7 +26,7 @@ def os_codename(text: str) -> str:
 
 def platform_supported(model: str, codename: str, architecture: str,
                        python_version: tuple) -> bool:
-    """Approved install targets. docs/INSTALL_RPI_ES.md declares Bookworm
+    """Approved install targets. docs/install/INSTALL_RPI_ES.md declares Bookworm
     64-bit Desktop with the system Python 3.11 as the installation target on
     Pi 4 and Pi 5; the original Pi 4 / Bullseye / Python 3.9 baseline remains
     supported. Everything else (Trixie, 32-bit, non-standard Python, other

@@ -4,7 +4,7 @@ For a **new installation**, use Raspberry Pi 4 or 5, Raspberry Pi OS Bookworm
 64-bit **Desktop**, system Python 3.11 and an **X11 desktop session**. Bookworm
 normally starts with Wayland: select X11 in `sudo raspi-config` > Advanced
 Options > Wayland, then reboot. The Pi 4 Bullseye/Python 3.9.2 setup is a legacy
-baseline, not the new-install target. See the [runtime matrix](docs/RPI_RUNTIME_BASELINE.md).
+baseline, not the new-install target. See the [runtime matrix](docs/install/RPI_RUNTIME_BASELINE.md).
 
 ## Before changing a working installation
 
@@ -57,7 +57,7 @@ Help (`?` under Admin Mode) > STOP BOTH CAMERAS; ADMIN also has STOP ALL.
 A green status or queued command is **not** proof that a camera moved or stopped.
 Do not replace the working build until the equipment rehearsal is accepted.
 For rollback, stop using the failed candidate and follow the
-[full installation/backup/restore guide](docs/INSTALL_RPI.md) with your saved build
+[full installation/backup/restore guide](docs/install/INSTALL_RPI.md) with your saved build
 and configuration. Keep the physical fallback available throughout.
 
 ## No camera available? Try the separate rehearsal
@@ -82,4 +82,4 @@ latency, VISCA transport, physical STOP or a Pi installation. Do not use the
 legacy `adapters/sim_mode.py on` helper on a working installation: it rewrites
 local camera configuration and is a different mechanism.
 
-[Operator guide](docs/OPERATOR_GUIDE.md) | [Full install guide](docs/INSTALL_RPI.md)
+[Operator guide](docs/operate/OPERATOR_GUIDE.md) | [Full install guide](docs/install/INSTALL_RPI.md)

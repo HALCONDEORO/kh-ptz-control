@@ -4,7 +4,7 @@
 # Use this example only if a dedicated AV VLAN is not available.
 # The system will produce a WARNING in 'khptz doctor' for flat LAN installations.
 #
-# See docs/NETWORK_ARCHITECTURE.md for remediation steps.
+# See docs/install/NETWORK_ARCHITECTURE.md for remediation steps.
 
 site:
   name: "Example Venue C (Flat LAN)"

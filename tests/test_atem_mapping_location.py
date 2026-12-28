@@ -9,7 +9,7 @@
 # failed with EACCES - and the failure was swallowed as a log warning. The
 # operator toggled PiP automation in the UI, saw no error, and the change was
 # gone after the next restart. It also broke two written rules: config_dir is
-# admin-write only (docs/RUNTIME_PATH_CONTRACT.md) and `khptz backup` only ever
+# admin-write only (docs/build/RUNTIME_PATH_CONTRACT.md) and `khptz backup` only ever
 # collects config.yaml out of config_dir, so the file was outside backups too.
 
 from __future__ import annotations

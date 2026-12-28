@@ -2,7 +2,7 @@
 # Licensed under the MIT License. See LICENSE in the repository root.
 """Config dialog section: check for an update and install it, by hand.
 
-The automatic path is a timer and a gate (see docs/AUTOUPDATE.md). This is the
+The automatic path is a timer and a gate (see docs/install/AUTOUPDATE.md). This is the
 same cycle behind a button, because an operator who is standing in front of the
 appliance should be able to see that it is up to date without waiting for 03:30
 and without reading a log.

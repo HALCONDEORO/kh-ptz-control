@@ -15,7 +15,7 @@
 #   - Subscribers (callbacks) are notified after every mutation.
 #     Callbacks run synchronously — keep them fast.
 #
-# Concurrency policy (see docs/CONCURRENCY_POLICY.md #798):
+# Concurrency policy (see docs/build/CONCURRENCY_POLICY.md #798):
 #   - The _lock protects only the _state replacement.
 #   - Subscriber callbacks are called WITHOUT holding the lock so they can
 #     safely call snapshot() without deadlocking.

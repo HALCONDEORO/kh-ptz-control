@@ -44,7 +44,7 @@ def test_unvalidated_platform_stops_before_any_install_command(change):
      "codename": "bookworm", "python_version": (3, 11, 2)},  # Pi 5 target
 ])
 def test_approved_platforms_route_to_readiness_check(change):
-    """docs/INSTALL_RPI_ES.md declares Bookworm 64-bit / Python 3.11 the
+    """docs/install/INSTALL_RPI_ES.md declares Bookworm 64-bit / Python 3.11 the
     installation target on Pi 4 and Pi 5: the guide must route those machines
     to --check, not stop them."""
     action, code = guide.next_step(**evidence(**change))

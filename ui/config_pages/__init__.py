@@ -5,4 +5,4 @@
 # Each builder is a plain function taking the ConfigDialog instance as its first
 # argument (`dialog`) plus the target layout, so it can use the dialog's shared
 # helpers (dialog._btn, dialog._toast, dialog._status_pill, …) without ConfigDialog
-# having to own the body. See docs/CONFIG_DIALOG_SPLIT_PLAN.md.
+# having to own the body. See docs/build/CONFIG_DIALOG_SPLIT_PLAN.md.

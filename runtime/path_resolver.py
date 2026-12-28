@@ -16,7 +16,7 @@
 #   KHPTZ_LOG_DIR        overrides /var/log/khptz/
 #   KHPTZ_BACKUP_DIR     overrides /var/backups/khptz/
 #
-# See docs/RUNTIME_PATH_CONTRACT.md for ownership, permissions and migration rules.
+# See docs/build/RUNTIME_PATH_CONTRACT.md for ownership, permissions and migration rules.
 
 from __future__ import annotations
 

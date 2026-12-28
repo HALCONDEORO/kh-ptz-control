@@ -25,7 +25,7 @@
 #
 # Safety rules:
 #   - Config and runtime data live outside the install directory (see
-#     docs/RUNTIME_PATH_CONTRACT.md), so re-deploying code never touches them.
+#     docs/build/RUNTIME_PATH_CONTRACT.md), so re-deploying code never touches them.
 #   - A safety snapshot is still taken before reverting, via `khptz backup`
 #     (BackupService) — the same manifest-based backup used everywhere else,
 #     not a hand-rolled file list.
@@ -236,7 +236,7 @@ fi
 # ── Step 1: Pre-rollback safety snapshot ──────────────────────────────────────
 #
 # Config (CONFIG_DIR) and runtime data (DATA_DIR) live outside INSTALL_DIR
-# (see docs/RUNTIME_PATH_CONTRACT.md), so the code re-deploy in Step 3 cannot
+# (see docs/build/RUNTIME_PATH_CONTRACT.md), so the code re-deploy in Step 3 cannot
 # touch them. This snapshot is a safety net taken via the same manifest-based
 # BackupService every other backup uses — not a separate ad hoc file list.
 

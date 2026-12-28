@@ -157,7 +157,7 @@ class NetworkHandoverReport:
         if self.flat_network_warning:
             lines.append(
                 "WARNING: Flat/unknown network profile — AV isolation NOT verified. "
-                "Review docs/NETWORK_ARCHITECTURE.md before customer handover."
+                "Review docs/install/NETWORK_ARCHITECTURE.md before customer handover."
             )
 
         if self.notes:

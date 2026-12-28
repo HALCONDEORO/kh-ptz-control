@@ -309,7 +309,7 @@ class DialogsController:
                 self._w, 'Administrator password managed offline',
                 'Administrator password changes are unavailable in this GUI.\n'
                 'A privileged administrator must use the offline reset procedure '
-                'in docs/HARDENING2.md during approved maintenance.',
+                'in docs/build/HARDENING2.md during approved maintenance.',
             )
             return
         require_current = target == "admin"

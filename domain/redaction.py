@@ -4,7 +4,7 @@
 # domain/redaction.py — RedactionGuard and SupportBundleManifest.
 #
 # Pure domain — no I/O, no Qt, no network.
-# See docs/SUPPORT_BUNDLE_CONTRACT.md for the full redaction policy.
+# See docs/install/SUPPORT_BUNDLE_CONTRACT.md for the full redaction policy.
 
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ class RedactionGuard:
 
     All methods are pure functions — no I/O, no state.
 
-    Contract (see docs/SUPPORT_BUNDLE_CONTRACT.md):
+    Contract (see docs/install/SUPPORT_BUNDLE_CONTRACT.md):
     - Passwords, tokens, private keys and raw credentials are redacted.
     - Fail closed: if a format cannot be safely parsed, raise RedactionError
       rather than return a partially redacted result.
@@ -192,7 +192,7 @@ class SupportBundleManifest:
     All fields default to 'unknown' rather than None — safe to log without
     None-checks. restore_capable is always False for support bundles.
 
-    See docs/SUPPORT_BUNDLE_CONTRACT.md.
+    See docs/install/SUPPORT_BUNDLE_CONTRACT.md.
     """
 
     bundle_id: str = "unknown"

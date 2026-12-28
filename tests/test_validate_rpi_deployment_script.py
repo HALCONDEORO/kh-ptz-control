@@ -3,7 +3,7 @@
 # Licensed under the MIT License. See LICENSE in the repository root.
 # tests/test_validate_rpi_deployment_script.py — contract for the #890/#892 evidence run
 #
-# scripts/validate_rpi_deployment.sh is what docs/INSTALL_RPI.md tells the
+# scripts/validate_rpi_deployment.sh is what docs/install/INSTALL_RPI.md tells the
 # installer to run on the physical appliance to collect closure evidence. It had
 # no tests at all. Two properties carry the whole value of the script:
 #
@@ -63,7 +63,7 @@ class TestShipped:
         assert SCRIPT.is_file()
 
     def test_documented_invocation_still_matches_the_script(self):
-        """docs/INSTALL_RPI.md is what the installer follows on site."""
+        """docs/install/INSTALL_RPI.md is what the installer follows on site."""
         assert "validate_rpi_deployment.sh" in DOCS.read_text(encoding="utf-8")
 
     def test_strict_mode(self, text):

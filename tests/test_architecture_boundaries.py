@@ -2,7 +2,7 @@
 # Licensed under the MIT License. See LICENSE in the repository root.
 """Tests de límites de arquitectura.
 
-Estos tests aplican las reglas documentadas en docs/ARCHITECTURE.md.
+Estos tests aplican las reglas documentadas en docs/build/ARCHITECTURE.md.
 Evitan importar módulos de la aplicación para poder ejecutarse sin PyQt,
 cámaras, hardware ATEM ni servicios específicos de Raspberry Pi.
 """

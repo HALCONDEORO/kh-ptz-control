@@ -52,7 +52,7 @@ def _mapping_file() -> Path:
     The operator toggled PiP automation, saw no error, and lost the change on
     the next restart.
 
-    docs/RUNTIME_PATH_CONTRACT.md already says which directory this belongs to:
+    docs/build/RUNTIME_PATH_CONTRACT.md already says which directory this belongs to:
     config_dir is admin-write only, data_dir is where the service persists
     customer/runtime data. Moving it also puts it inside `khptz backup`, which
     only ever collects config.yaml out of config_dir.

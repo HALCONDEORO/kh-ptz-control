@@ -17,7 +17,7 @@
 #   2. Structured output with an applied flag and any warnings
 #
 # See domain/redaction.py for the underlying RedactionGuard and _SECRET_KEYS.
-# See docs/SUPPORT_BUNDLE_CONTRACT.md for the overall redaction policy.
+# See docs/install/SUPPORT_BUNDLE_CONTRACT.md for the overall redaction policy.
 
 from __future__ import annotations
 

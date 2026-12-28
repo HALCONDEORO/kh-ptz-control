@@ -127,11 +127,11 @@ Details:
 ## Documentation
 
 - [ ] README
-- [ ] docs/ARCHITECTURE.md
-- [ ] docs/CONFIGURATION_GUIDE.md
-- [ ] docs/INSTALL_RPI.md
+- [ ] docs/build/ARCHITECTURE.md
+- [ ] docs/operate/CONFIGURATION_GUIDE.md
+- [ ] docs/install/INSTALL_RPI.md
 - [ ] docs/SUPPORT_RUNBOOK.md
-- [ ] docs/RELEASE_CHECKLIST.md
+- [ ] docs/install/RELEASE_CHECKLIST.md
 - [ ] not applicable
 
 ## Notes

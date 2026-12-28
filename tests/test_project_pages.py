@@ -79,7 +79,7 @@ def test_task_routes_checkpoints_and_limits():
 
 
 def test_public_entry_points_use_neutral_venue_language():
-    for relative in ('docs/index.html', 'README.md', 'docs/PAGES.md'):
+    for relative in ('docs/index.html', 'README.md', 'docs/build/PAGES.md'):
         text = (ROOT / relative).read_text().lower()
         assert 'for_kingdom_halls' not in text, relative
         assert not re.search(r'\b(?:halls?|congregation|congregación)\b', text), relative
@@ -199,7 +199,7 @@ def test_public_page_explains_user_and_admin_stop_routes():
 
 def test_readme_and_publication_notes_match_live_project():
     readme = (ROOT / 'README.md').read_text()
-    pages = (ROOT / 'docs/PAGES.md').read_text()
+    pages = (ROOT / 'docs/build/PAGES.md').read_text()
     assert 'https://halcondeoro.github.io/kh-ptz-control/' in readme
     assert 'A live URL will be added' not in readme
     for stage in ('1. Choose the reviewed build', '2. Check readiness', '3. Install only after PASS', '4. Complete setup'):
@@ -207,7 +207,7 @@ def test_readme_and_publication_notes_match_live_project():
     assert 'git checkout --detach "$APPROVED_REVISION"' in readme
     assert '## Live GitHub Pages' in pages
     assert 'branch `main`, folder **/docs**' in pages
-    assert 'USER has STOP BOTH CAMERAS inside offline Help' in (ROOT / 'docs/MVP_VALIDATION_REPORT.md').read_text()
+    assert 'USER has STOP BOTH CAMERAS inside offline Help' in (ROOT / 'docs/historical/MVP_VALIDATION_REPORT.md').read_text()
 
 
 def test_support_report_is_actionable_and_private():

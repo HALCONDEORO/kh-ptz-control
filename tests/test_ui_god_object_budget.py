@@ -16,7 +16,7 @@ Cuando se troceen (p. ej. dividir ConfigDialog en páginas por área), BAJA el
 presupuesto correspondiente al nuevo tamaño. Nunca lo subas para "hacer sitio"
 a más código: subirlo derrota el propósito de este test.
 
-Ver la revisión de arquitectura y docs/ARCHITECTURE.md.
+Ver la revisión de arquitectura y docs/build/ARCHITECTURE.md.
 """
 
 from __future__ import annotations

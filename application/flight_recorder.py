@@ -17,7 +17,7 @@
 #   events.{MAX_ROTATED}.jsonl.  The oldest file is deleted.  Rotation is done
 #   atomically by rename so the active file is always events.jsonl.
 #
-# See docs/BLACK_BOX_SCHEMA.md for event schema, retention and redaction policy.
+# See docs/operate/BLACK_BOX_SCHEMA.md for event schema, retention and redaction policy.
 
 from __future__ import annotations
 

@@ -53,7 +53,7 @@ def test_partial_boundary_precedes_child_install_but_follows_check_only_exit():
 
 
 def test_human_guide_warns_before_probes_and_recovery_not_auto_install():
-    doc = (Path(__file__).resolve().parents[1] / "docs/INSTALL_HUMANO.md").read_text()
+    doc = (Path(__file__).resolve().parents[1] / "docs/install/INSTALL_HUMANO.md").read_text()
     assert "copia de seguridad comprobada" in doc
     assert "no ejecutes `sudo khptz doctor`" in doc
     assert "El diagnostico normal puede contactar" in doc

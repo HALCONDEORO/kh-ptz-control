@@ -19,7 +19,7 @@ FROM debian:bullseye-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Exactly what docs/INSTALL_RPI.md tells an operator to apt-install, plus the
+# Exactly what docs/install/INSTALL_RPI.md tells an operator to apt-install, plus the
 # tools install.sh requires (git, rsync) and passwd for useradd.
 #
 # python3-yaml is not optional: product mode installs no pip packages, and

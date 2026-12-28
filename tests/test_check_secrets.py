@@ -41,7 +41,7 @@ class TestIsSafePath:
         assert _is_safe_path(path)
 
     @pytest.mark.parametrize("path", [
-        "docs/NETWORK_ARCHITECTURE.md",
+        "docs/install/NETWORK_ARCHITECTURE.md",
         "tests/other.py",
         "config.yaml",
         "password.enc",

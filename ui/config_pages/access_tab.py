@@ -212,7 +212,7 @@ def build_access_tab(dialog, access_layout, mw, panel_layout):
         btn_admin_pwd.setToolTip('Protected administrator password: privileged offline reset required')
         admin_notice = QLabel(
             'Administrator password changes are unavailable in this GUI. '
-            'Use the privileged offline reset procedure in docs/HARDENING2.md '
+            'Use the privileged offline reset procedure in docs/build/HARDENING2.md '
             'during approved maintenance.'
         )
         admin_notice.setWordWrap(True)

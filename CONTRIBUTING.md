@@ -48,7 +48,7 @@ Avoid direct pushes to `main` when possible.
 Before implementation starts, every issue should follow:
 
 ```text
-docs/DEFINITION_OF_READY.md
+docs/build/DEFINITION_OF_READY.md
 ```
 
 Required issue fields:
@@ -140,7 +140,7 @@ Important: legacy simulation mode can touch legacy IP files. Confirm it is disab
 Every PR should follow:
 
 ```text
-docs/DEFINITION_OF_DONE.md
+docs/build/DEFINITION_OF_DONE.md
 ```
 
 Important rules:
@@ -164,7 +164,7 @@ Important rules:
 Before moving logic or adding services, review:
 
 ```text
-docs/ARCHITECTURE.md
+docs/build/ARCHITECTURE.md
 ```
 
 Practical rule:
@@ -192,7 +192,7 @@ One documented exception remains in config_dialog.py (#686).
 
 ## Release-sensitive changes
 
-Review `docs/RELEASE_CHECKLIST.md` before merging changes in:
+Review `docs/install/RELEASE_CHECKLIST.md` before merging changes in:
 
 ```text
 installer

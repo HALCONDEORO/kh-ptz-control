@@ -8,7 +8,7 @@ Report security concerns through the maintainer or company contact defined in th
 
 If you are working inside this private repository, create a private GitHub issue only when it does not expose secrets, customer data, private network details or exploit instructions that would increase risk.
 
-Use `docs/SECURITY_INCIDENT_RESPONSE.md` for the internal response checklist.
+Use `docs/operate/SECURITY_INCIDENT_RESPONSE.md` for the internal response checklist.
 
 ## Do Not Share
 

@@ -219,7 +219,7 @@ class NetworkDiagnosticsService:
             evidence={"av_subnet": av_subnet, "local_ips": local_ips},
             suggested_action=(
                 "Verify the Pi has a static IP in the AV VLAN. "
-                "See docs/NETWORK_ARCHITECTURE.md."
+                "See docs/install/NETWORK_ARCHITECTURE.md."
             ),
         )
 

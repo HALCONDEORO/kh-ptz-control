@@ -150,7 +150,7 @@ Notes:
 
 ## Release checklist
 
-Review `docs/RELEASE_CHECKLIST.md` if this touches:
+Review `docs/install/RELEASE_CHECKLIST.md` if this touches:
 
 ```text
 installer

@@ -4,7 +4,7 @@
 # same cycle with `python3 -m application.autoupdate_cli run`.
 [Unit]
 Description=KH PTZ Control auto-update cycle
-Documentation=https://github.com/HALCONDEORO/kh-ptz-control/blob/main/docs/AUTOUPDATE.md
+Documentation=https://github.com/HALCONDEORO/kh-ptz-control/blob/main/docs/install/AUTOUPDATE.md
 After=network-online.target
 Wants=network-online.target
 ConditionPathExists=/etc/khptz/.provisioned

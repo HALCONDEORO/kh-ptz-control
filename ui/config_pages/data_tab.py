@@ -129,7 +129,7 @@ def build_data_tab(dialog, data_layout, mw, panel_layout):
     layout.addWidget(btn_help, 0, Qt.AlignRight)
 
     # ── Actualizaciones ───────────────────────────────────────────────
-    # The automatic path is a timer with a gate (docs/AUTOUPDATE.md). This is the
+    # The automatic path is a timer with a gate (docs/install/AUTOUPDATE.md). This is the
     # same cycle behind a button, for an operator standing in front of the
     # appliance who wants to see for himself that it is up to date.
     try:

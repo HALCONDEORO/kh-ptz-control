@@ -14,13 +14,13 @@
 
 # KH PTZ Control
 
-[Lista de instalación de una página](../../QUICKSTART.md) · [Sitio web del proyecto](https://halcondeoro.github.io/kh-ptz-control/) · [Instalación](#instalación) · [Guía del operador](../OPERATOR_GUIDE.md) · [Solución de problemas](#solución-de-problemas-de-las-cámaras)
+[Lista de instalación de una página](../../QUICKSTART.md) · [Sitio web del proyecto](https://halcondeoro.github.io/kh-ptz-control/) · [Instalación](#instalación) · [Guía del operador](../operate/OPERATOR_GUIDE.md) · [Solución de problemas](#solución-de-problemas-de-las-cámaras)
 
-El sitio web (en inglés) sigue el camino de instalación, uso y ayuda. Los detalles opcionales de ATEM y de arquitectura van plegados después de la ayuda. Consulta las [notas de vista previa local y publicación](../PAGES.md).
+El sitio web (en inglés) sigue el camino de instalación, uso y ayuda. Los detalles opcionales de ATEM y de arquitectura van plegados después de la ayuda. Consulta las [notas de vista previa local y publicación](../build/PAGES.md).
 
 Control táctil de cámaras PTZ VISCA-over-IP en una Raspberry Pi. El operador toca un asiento en un plano visual del auditorio para recuperar su encuadre guardado, con funciones separadas para la cámara Platform y la cámara Comments, y controles manuales de joystick, zoom, enfoque y exposición.
 
-Libre y de código abierto (MIT). Está instalado y validado en el equipo del propio mantenedor (Raspberry Pi y dos cámaras PTZ). Las capturas de este repositorio proceden del simulador integrado, no de esa instalación. Las pruebas automáticas y una instalación correcta no sustituyen la validación de ambas cámaras, de los encuadres guardados, de STOP y de la recuperación en tu propio equipo. El código original de la aplicación tiene licencia MIT. Las dependencias de la interfaz y los componentes opcionales tienen licencias propias; consulta los [avisos de terceros](../../THIRD_PARTY_NOTICES.md) y la [puerta de dependencia de ATEM](../ATEM_DEPENDENCY_DECISION.md) antes de compartir un sistema instalado o de desplegar ATEM.
+Libre y de código abierto (MIT). Está instalado y validado en el equipo del propio mantenedor (Raspberry Pi y dos cámaras PTZ). Las capturas de este repositorio proceden del simulador integrado, no de esa instalación. Las pruebas automáticas y una instalación correcta no sustituyen la validación de ambas cámaras, de los encuadres guardados, de STOP y de la recuperación en tu propio equipo. El código original de la aplicación tiene licencia MIT. Las dependencias de la interfaz y los componentes opcionales tienen licencias propias; consulta los [avisos de terceros](../../THIRD_PARTY_NOTICES.md) y la [puerta de dependencia de ATEM](../build/ATEM_DEPENDENCY_DECISION.md) antes de compartir un sistema instalado o de desplegar ATEM.
 
 ## Capturas
 
@@ -34,10 +34,10 @@ Todas las imágenes proceden del simulador integrado (cámaras locales simuladas
 
 | Tu tarea | Lee primero | Qué comprobar |
 | --- | --- | --- |
-| Instalar una Raspberry Pi | [Guía de instalación](../INSTALL_RPI.md) | Escritorio y X11 listos, comprobación PASS, asistente, ensayo físico |
-| Manejar las cámaras | [Guía del operador](../OPERATOR_GUIDE.md) | Cámara y sesión seleccionadas, CALL frente a SET, STOP y alternativa física |
+| Instalar una Raspberry Pi | [Guía de instalación](../install/INSTALL_RPI.md) | Escritorio y X11 listos, comprobación PASS, asistente, ensayo físico |
+| Manejar las cámaras | [Guía del operador](../operate/OPERATOR_GUIDE.md) | Cámara y sesión seleccionadas, CALL frente a SET, STOP y alternativa física |
 | Diagnosticar un problema | [Solución de problemas](#solución-de-problemas-de-las-cámaras) | Conserva registros y copias; para la GUI antes de diagnósticos independientes |
-| Entender el código | [Arquitectura](../ARCHITECTURE.md) | Presentación, casos de uso, dominio, adaptadores y límites de ejecución |
+| Entender el código | [Arquitectura](../build/ARCHITECTURE.md) | Presentación, casos de uso, dominio, adaptadores y límites de ejecución |
 
 ## Qué hace
 
@@ -50,7 +50,7 @@ Todas las imágenes proceden del simulador integrado (cámaras locales simuladas
 - **Inicio de sesión del operador.** Una contraseña sencilla en pantalla protege los controles; un rol de administrador desbloquea la configuración.
 - **Integración ATEM (opcional).** El estado de las cámaras puede seguir al mezclador de vídeo.
 - **Modo simulación.** Componentes falsos o de demostración permiten ensayar la interfaz sin cámaras; no validan una instalación completa en Raspberry Pi.
-- **Plano de asientos editable (vista previa de pruebas).** Un editor nativo Qt y un editor web en loopback adaptan el plano a salas con otra distribución. Se ejecutan desde un lanzador de pruebas explícito, sin activación en producción, sin exposición a la red local y sin comandos a las cámaras; consulta el [plan por etapas](../WEB_LAYOUT_EDITOR_PLAN.md).
+- **Plano de asientos editable (vista previa de pruebas).** Un editor nativo Qt y un editor web en loopback adaptan el plano a salas con otra distribución. Se ejecutan desde un lanzador de pruebas explícito, sin activación en producción, sin exposición a la red local y sin comandos a las cámaras; consulta el [plan por etapas](../build/WEB_LAYOUT_EDITOR_PLAN.md).
 
 ![Pantalla actual del operador en simulación local, con el fondo del repositorio y sin nombres personales ni direcciones de dispositivos](../site/operator.webp)
 
@@ -80,7 +80,7 @@ Las capturas se generaron con la aplicación actual en una simulación local ais
   - **Pi 4 o 5 / Bookworm (Debian 12) de 64 bits con Escritorio y Python 3.11**: el objetivo de instalación, ensayado en contenedor. Bookworm arranca en Wayland por defecto y la interfaz necesita X11: cambia la sesión con `sudo raspi-config` -> Advanced Options -> Wayland -> X11 y reinicia antes de instalar. No uses `--atem` ni `--dev` en Bookworm (PEP 668 bloquea `pip3`).
   - **Pi 4 / Bullseye (Debian 11) de 64 bits con Python 3.9.2**: la base heredada, aún compatible. Trixie no está validado.
 
-  Consulta [docs/INSTALL_RPI.md](../INSTALL_RPI.md) y [docs/RPI_RUNTIME_BASELINE.md](../RPI_RUNTIME_BASELINE.md).
+  Consulta [docs/install/INSTALL_RPI.md](../install/INSTALL_RPI.md) y [docs/install/RPI_RUNTIME_BASELINE.md](../install/RPI_RUNTIME_BASELINE.md).
 - Una pantalla táctil (la interfaz está pensada para tacto) y acceso de red a las cámaras.
 - Una o dos cámaras PTZ VISCA-over-IP (pensado para cabezales AV/PTZ habituales; aún no validado en todos los modelos).
 - El Python del sistema del objetivo elegido (3.11 en Bookworm, 3.9.2 en Bullseye; otras versiones no son objetivos admitidos) con PyQt5 (instalado desde `apt` en Raspberry Pi OS).
@@ -126,7 +126,7 @@ La salida 20 significa que aún falta configuración; la 30, que debes parar e i
 
 El instalador crea el usuario de servicio `khptz`, las dependencias, el servicio systemd y la sesión de inicio automático. Sigue su salida: reinicia e inicia sesión en el escritorio, o ejecuta allí `khptz setup`. El asistente recoge los datos de la sala, las direcciones de las cámaras y los ajustes de acceso. Sigue las indicaciones; no uses una contraseña predeterminada.
 
-La guía completa (requisitos previos, validación, copia y restauración, vuelta atrás y solución de problemas) es [docs/INSTALL_RPI.md](../INSTALL_RPI.md). Si eres nuevo en el proyecto, sigue la [lista de instalación](../INSTALL_TODAY_ES.md) para la revisión del equipo, la instalación y la entrega.
+La guía completa (requisitos previos, validación, copia y restauración, vuelta atrás y solución de problemas) es [docs/install/INSTALL_RPI.md](../install/INSTALL_RPI.md). Si eres nuevo en el proyecto, sigue la [lista de instalación](../historical/INSTALL_TODAY_ES.md) para la revisión del equipo, la instalación y la entrega.
 
 ### Probar sin cámaras
 
@@ -144,9 +144,9 @@ El antiguo ayudante `adapters/sim_mode.py on` reescribe la configuración local 
 ## Manejo de cámaras y presets
 
 1. Comprueba la cámara seleccionada y el estado de la sesión antes de recuperar una posición. Mantén un solo proceso controlador conectado a cada cámara. Una segunda aplicación, simulador, herramienta de descubrimiento o sonda de red puede desplazar una conexión VISCA persistente en modelos de cámara de una sola sesión.
-2. Usa **CALL** para recuperar un encuadre. Usa **SET** solo cuando quieras sobrescribir la posición guardada de la cámara, con el acceso y la confirmación necesarios. Prueba cada posición guardada fuera de una reunión en directo, con alguien mirando el resultado físico. Consulta [CALL/SET](../CALL_SET_CONTRACT.md).
+2. Usa **CALL** para recuperar un encuadre. Usa **SET** solo cuando quieras sobrescribir la posición guardada de la cámara, con el acceso y la confirmación necesarios. Prueba cada posición guardada fuera de una reunión en directo, con alguien mirando el resultado físico. Consulta [CALL/SET](../build/CALL_SET_CONTRACT.md).
 3. Trata un indicador verde de conexión como información de transporte. Que el comando entre en la cola no confirma el movimiento físico. Un tiempo agotado o un guardado fallido no es un éxito; no pulses SET repetidamente para que cambie el indicador.
-4. En modo ADMIN, ensaya el botón rojo **STOP ALL** bajo los controles de cámara y las opciones de cierre antes del uso en directo. El modo USER oculta este botón; la ayuda sin conexión (`?` bajo Admin Mode) ofrece STOP BOTH CAMERAS sin confirmación. Abrir la ayuda no envía comandos. Ambas rutas intentan parar, no confirman la parada física; soltar el joystick sigue pidiendo parada de la cámara movida, no de todas. Mantén disponible la alternativa física sin acceso de administrador. STOP ALL pide parada de las cámaras configuradas incluso sin sesión activa; un aviso de fallo significa que una cámara aún podría moverse. Confirma el resultado físico. Safety Reset es un contrato de servicio, no un control de la GUI verificado. Lee las [garantías y límites de seguridad](../OPERATOR_GUIDE.md). Usa la alternativa física del lugar en vez de suponer que el STOP por software llegó.
+4. En modo ADMIN, ensaya el botón rojo **STOP ALL** bajo los controles de cámara y las opciones de cierre antes del uso en directo. El modo USER oculta este botón; la ayuda sin conexión (`?` bajo Admin Mode) ofrece STOP BOTH CAMERAS sin confirmación. Abrir la ayuda no envía comandos. Ambas rutas intentan parar, no confirman la parada física; soltar el joystick sigue pidiendo parada de la cámara movida, no de todas. Mantén disponible la alternativa física sin acceso de administrador. STOP ALL pide parada de las cámaras configuradas incluso sin sesión activa; un aviso de fallo significa que una cámara aún podría moverse. Confirma el resultado físico. Safety Reset es un contrato de servicio, no un control de la GUI verificado. Lee las [garantías y límites de seguridad](../operate/OPERATOR_GUIDE.md). Usa la alternativa física del lugar en vez de suponer que el STOP por software llegó.
 
 Los presets VISCA se guardan en la memoria de la cámara. `chairman_presets.json` asigna nombres a ranuras de preset personales; `room_layout.json` guarda el plano de asientos. Una copia de estos ficheros no copia la memoria de presets de la cámara física. Si falta un mapa o está dañado, conserva el directorio de datos y las copias antes de guardar posiciones nuevas: reutilizar una ranura puede sobrescribir el encuadre previo de una persona.
 
@@ -154,7 +154,7 @@ Los presets VISCA se guardan en la memoria de la cámara. `chairman_presets.json
 
 ATEM es opcional. Los botones, paneles y estados operativos permanecen ocultos hasta que el mezclador configurado está conectado y se ha verificado una lectura de programa válida. Los ajustes de administrador conservan la configuración de IP y los diagnósticos para poder configurar un mezclador no disponible. Si falta soporte de ATEM, el control PTZ debe seguir disponible.
 
-La conmutación manual y la automática tienen sus propias reglas de rol y seguridad. Mantén desactivada la conmutación automática hasta que pase su revisión de seguridad. PyATEMMax 1.0b9 es una base técnica preliminar fijada, con términos de licencia GPL, no una aprobación de distribución ni una garantía de compatibilidad de hardware. Revisa la [decisión de dependencia y las puertas de versión](../ATEM_DEPENDENCY_DECISION.md), los [avisos de terceros](../../THIRD_PARTY_NOTICES.md) y la [guía de instalación de ATEM](../ATEM_INSTALLATION.md) antes de desplegar.
+La conmutación manual y la automática tienen sus propias reglas de rol y seguridad. Mantén desactivada la conmutación automática hasta que pase su revisión de seguridad. PyATEMMax 1.0b9 es una base técnica preliminar fijada, con términos de licencia GPL, no una aprobación de distribución ni una garantía de compatibilidad de hardware. Revisa la [decisión de dependencia y las puertas de versión](../build/ATEM_DEPENDENCY_DECISION.md), los [avisos de terceros](../../THIRD_PARTY_NOTICES.md) y la [guía de instalación de ATEM](../install/ATEM_INSTALLATION.md) antes de desplegar.
 
 ## Actualización y vuelta atrás
 
@@ -162,7 +162,7 @@ Hazlo fuera de una sesión en directo, con una copia de seguridad reciente y una
 
 1. Anota `khptz version` y `khptz status`. Ejecuta `khptz backup`, comprueba que terminó bien y guarda el ZIP resultante fuera del dispositivo antes de cambiarlo. Las copias pueden contener datos privados del lugar; no las adjuntes a incidencias públicas.
 2. Cierra la GUI limpiamente. Para la unidad GUI instalada: el servicio del sistema o el del usuario de escritorio, según el modo de instalación. No arranques ambas.
-3. En la copia de código, descarga y selecciona la versión aprobada y usa el [script de instalación](../INSTALL_RPI.md#install-the-runtime-service). Conserva el usuario de escritorio y el modo de la GUI. No actualices un sistema en uso con una `main` sin revisar ni repares permisos con `chmod`/`chown` recursivos.
+3. En la copia de código, descarga y selecciona la versión aprobada y usa el [script de instalación](../install/INSTALL_RPI.md#install-the-runtime-service). Conserva el usuario de escritorio y el modo de la GUI. No actualices un sistema en uso con una `main` sin revisar ni repares permisos con `chmod`/`chown` recursivos.
 4. Antes de reabrir la GUI, ejecuta `khptz verify-install`. Con la GUI parada, ejecuta `khptz doctor` e inspecciona el resultado. Después ensaya CALL, STOP y la recuperación en ambas cámaras. Una comprobación por software no certifica el funcionamiento físico.
 
 En una instalación de producto, previsualiza primero el destino de vuelta atrás registrado:
@@ -177,7 +177,7 @@ Solo después de comprobar el destino, la copia y la ventana de parada:
 sudo bash /opt/khptz/runtime/installer/rollback.sh
 ```
 
-La vuelta atrás vuelve a desplegar el código desde la copia de código conservada. No es lo mismo que restaurar una copia de datos. Usa [Update and rollback](../UPDATE_ROLLBACK.md) para destinos explícitos `--source` / `--to` y detalles del modo de GUI. No restaures un plano antiguo ni reinicies el asistente solo para deshacer una actualización de código.
+La vuelta atrás vuelve a desplegar el código desde la copia de código conservada. No es lo mismo que restaurar una copia de datos. Usa [Update and rollback](../install/UPDATE_ROLLBACK.md) para destinos explícitos `--source` / `--to` y detalles del modo de GUI. No restaures un plano antiguo ni reinicies el asistente solo para deshacer una actualización de código.
 
 ## Solución de problemas de las cámaras
 
@@ -188,12 +188,12 @@ Empieza por el síntoma, no por un restablecimiento de fábrica. Conserva el SHA
 | La cámara 1 o 2 alterna entre conectada y desconectada | Comprueba si hay otra GUI o controlador y verifica el endpoint configurado. Para la sesión con seguridad antes de abrir nuevas sondas de red. Revisa cable, puerto del switch, alimentación de la cámara y si la cámara admite un solo cliente TCP. Una insignia verde por sí sola no prueba que un comando terminó. |
 | `Connection refused`, respuesta vacía o ACK sin finalización | Rechazada significa que se rechazó la conexión, no que el movimiento pedido terminó. Revisa el endpoint, el servicio de la cámara y controladores que compitan. Conserva los bytes y las marcas de tiempo; no repitas reconexiones ni subas tiempos de espera a ciegas. |
 | Una cuadrícula blanca de asientos o controles que desaparecen al tocar un asiento | Conserva los registros y anota cámara, estado de sesión, modo CALL/SET y acción. Busca un traceback de Python y un cambio simultáneo del estado de la cámara. No borres el plano, no sobrescribas presets ni ejecutes Repair a ciegas. |
-| GUI ausente u oscura tras iniciar sesión en el escritorio | Comprueba qué servicio GUI posee la ventana y si la sesión del escritorio es X11. Consulta la [lista de pantalla oscura](../INSTALL_RPI.md#the-gui-never-appears-after-login-dark-screen). No arranques una segunda GUI para tapar una que falló. |
+| GUI ausente u oscura tras iniciar sesión en el escritorio | Comprueba qué servicio GUI posee la ventana y si la sesión del escritorio es X11. Consulta la [lista de pantalla oscura](../install/INSTALL_RPI.md#the-gui-never-appears-after-login-dark-screen). No arranques una segunda GUI para tapar una que falló. |
 | Los cambios de dirección o de presets desaparecen tras reiniciar | Comprueba si la interfaz avisó de un fallo al guardar. Conserva `config.yaml`, cualquier ajuste de cámara en ejecución y las copias del mapa de presets. No hagas `/etc/khptz` escribible para saltarte un guardado fallido. |
 
-Una respuesta de campo puede traer un ACK de IP directa seguido de una finalización dirigida, por ejemplo `9041ff` + `a051ff`, o `9042ff` + `a052ff`. Conserva la secuencia completa de bytes, no solo el ACK. Estos ejemplos no son una regla de que dos tramas cualesquiera prueben el éxito: la dirección, el socket de comandos, el error final y el tiempo agotado también cuentan. Consulta [camera command results](../CAMERA_COMMAND_RESULTS.md).
+Una respuesta de campo puede traer un ACK de IP directa seguido de una finalización dirigida, por ejemplo `9041ff` + `a051ff`, o `9042ff` + `a052ff`. Conserva la secuencia completa de bytes, no solo el ACK. Estos ejemplos no son una regla de que dos tramas cualesquiera prueben el éxito: la dirección, el socket de comandos, el error final y el tiempo agotado también cuentan. Consulta [camera command results](../operate/CAMERA_COMMAND_RESULTS.md).
 
-`khptz verify-install` comprueba el estado de la instalación sin acceder al hardware. En cambio, no ejecutes `khptz cameras` ni `khptz doctor` junto a una GUI en uso: estos diagnósticos independientes pueden abrir conexiones adicionales a las cámaras. Para la GUI primero y organiza una ventana de prueba segura. Un paquete de soporte está depurado, pero revísalo antes de compartirlo; consulta el [alcance del paquete de soporte](../SUPPORT_BUNDLE_CONTRACT.md).
+`khptz verify-install` comprueba el estado de la instalación sin acceder al hardware. En cambio, no ejecutes `khptz cameras` ni `khptz doctor` junto a una GUI en uso: estos diagnósticos independientes pueden abrir conexiones adicionales a las cámaras. Para la GUI primero y organiza una ventana de prueba segura. Un paquete de soporte está depurado, pero revísalo antes de compartirlo; consulta el [alcance del paquete de soporte](../install/SUPPORT_BUNDLE_CONTRACT.md).
 
 Para instalaciones con la GUI como servicio del sistema:
 
@@ -211,7 +211,7 @@ systemctl --user status khptz-gui.service --no-pager
 journalctl --user -u khptz-gui.service -n 100 --no-pager
 ```
 
-No publiques registros sin revisar si contienen información privada. Para la lista más larga, empieza en la [solución de problemas de instalación](../INSTALL_RPI.md).
+No publiques registros sin revisar si contienen información privada. Para la lista más larga, empieza en la [solución de problemas de instalación](../install/INSTALL_RPI.md).
 
 ## Mapa del repositorio
 
@@ -230,11 +230,11 @@ Mantén el código de la aplicación separado de la configuración y de los dato
 | `simulation/`, `tests/` | Equipo simulado y pruebas de regresión |
 | `docs/` | Guías de operador, instalación, soporte y desarrollo |
 
-Las instalaciones de producto guardan la configuración en `/etc/khptz`, los datos de ejecución en `/var/lib/khptz`, los registros en `/var/log/khptz` y las copias en `/var/backups/khptz`. No los muevas a la copia de código. Consulta el [índice de documentación](../DOCS_INDEX.md), la [arquitectura](../ARCHITECTURE.md) y el [contrato de rutas de ejecución](../RUNTIME_PATH_CONTRACT.md) antes de reorganizar código.
+Las instalaciones de producto guardan la configuración en `/etc/khptz`, los datos de ejecución en `/var/lib/khptz`, los registros en `/var/log/khptz` y las copias en `/var/backups/khptz`. No los muevas a la copia de código. Consulta el [índice de documentación](../DOCS_INDEX.md), la [arquitectura](../build/ARCHITECTURE.md) y el [contrato de rutas de ejecución](../build/RUNTIME_PATH_CONTRACT.md) antes de reorganizar código.
 
 ## Estado
 
-Instalado y validado por el mantenedor; el desarrollo continúa. Para la GUI antes de diagnósticos de cámara independientes; no ejecutes un segundo controlador contra cámaras en uso. Ensaya con seguridad, valida el equipo físico y anota los resultados en `docs/MVP_VALIDATION_REPORT.md`. La simulación no es validación física. Consulta [docs/ROADMAP.md](../ROADMAP.md) para lo que viene.
+Instalado y validado por el mantenedor; el desarrollo continúa. Para la GUI antes de diagnósticos de cámara independientes; no ejecutes un segundo controlador contra cámaras en uso. Ensaya con seguridad, valida el equipo físico y anota los resultados en `docs/historical/MVP_VALIDATION_REPORT.md`. La simulación no es validación física. Consulta [docs/build/ROADMAP.md](../build/ROADMAP.md) para lo que viene.
 
 ## Contribuir
 
