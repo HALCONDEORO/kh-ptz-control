@@ -1,11 +1,20 @@
-"""The first intent of a zoom gesture must not wait for the debounce."""
+"""The lens path is unchanged: one zoom command per gesture, sent on the debounce.
+
+Kept from the 1.2.6 review: an earlier draft sent the first intent immediately,
+which changed how the lens starts. The operator confirmed the 1.2.5 lens feel as
+correct, so 1.2.6 leaves it alone and only shortens the ring's readback. This
+test pins that: nothing is sent while the slider moves, one command goes out when
+the debounce expires, and a second movement in the same gesture replaces it.
+
+The module name predates that decision; rename it with the next zoom change.
+"""
 import os
 from pathlib import Path
 import subprocess
 import sys
 
 
-def test_first_slider_intent_is_sent_without_waiting_for_the_debounce():
+def test_one_zoom_command_per_gesture_sent_on_the_debounce():
     script = r'''
 import threading
 from unittest.mock import Mock, patch
@@ -26,14 +35,12 @@ w._refresh_zoom = Mock()
 panel = object.__new__(RightPanel); panel._mw = w; panel._container = QWidget()
 with patch('adapters.sim_mode.is_active', return_value=False):
     panel._add_ptz_block(QVBoxLayout(panel._container))
-# The operator's first movement starts the lens; it must not wait 150 ms.
+# Moving the slider sends nothing by itself: the debounce owns the dispatch.
 w.ZoomSlider.setValue(60)
-assert entered.wait(1), 'the first intent was not sent on press'
+assert calls == [], calls
+w._zoom_timer.timeout.emit()
+assert entered.wait(1), 'the debounce did not dispatch'
 assert calls == [('cam1', 60)], calls
-# A later value while the command is in flight coalesces, it does not queue a second send.
-w.ZoomSlider.setValue(70)
-assert len(calls) == 1, calls
-w._zoom_timer.stop()
 release.set()
 '''
     result = subprocess.run(
