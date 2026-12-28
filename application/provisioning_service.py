@@ -58,9 +58,9 @@ class CameraAnswer:
 
 def _default_cameras() -> List[CameraAnswer]:
     return [
-        CameraAnswer(id="platform", role="platform", ip="172.16.1.11",
+        CameraAnswer(id="platform", role="platform", ip="192.168.1.11",
                      visca_id="81", name="Main Platform"),
-        CameraAnswer(id="comments", role="comments", ip="172.16.1.12",
+        CameraAnswer(id="comments", role="comments", ip="192.168.1.12",
                      visca_id="82", name="Comments Desk"),
     ]
 
@@ -78,7 +78,7 @@ class ProvisioningAnswers:
     installation_profile: str = ""
     cameras: List[CameraAnswer] = field(default_factory=_default_cameras)
     atem_enabled: bool = False
-    atem_ip: str = "172.16.1.50"
+    atem_ip: str = "192.168.1.50"
     network_profile: str = "flat_lan"
     entry_password: str = ""
     admin_password: str = ""
@@ -169,7 +169,7 @@ def next_camera_answer(existing: List[CameraAnswer]) -> CameraAnswer:
 
     # Offer the next address on the same subnet as the last camera, so the
     # common case is a one-character edit rather than typing a full IP.
-    ip = "172.16.1.11"
+    ip = "192.168.1.11"
     if existing:
         parts = existing[-1].ip.strip().split(".")
         if len(parts) == 4 and all(p.isdigit() for p in parts):
