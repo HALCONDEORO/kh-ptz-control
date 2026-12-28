@@ -19,7 +19,7 @@ layout. No hall's own data appears in it.
 
 One line per step. The number on each picture marks the control to touch.
 
-**1. Open the editor.** Settings → Data tab → **Edit hall layout…**. End any
+**1. Open the editor.** Settings -> Data tab -> **Edit hall layout...**. End any
 operator session first: the button refuses while one is open.
 
 ![Step 1: the Edit hall layout button in the Data tab](../screenshots/guide-1-settings.png)
@@ -29,15 +29,24 @@ in with the administrator password.
 
 ![Step 2: the address to open](../screenshots/guide-2-address.png)
 
-**3. Draw the room.** **+ Seat** adds a seat, drag it where it goes, and set its
-number and its camera memory on the right (`0` = no camera yet). Then **Save**.
+**3. Press Start editing.** Until you do, **+ Create block**, **+ Seat** and
+**Delete selection** stay greyed out.
 
-![Step 3: adding a seat in the editor](../screenshots/guide-3-draw.png)
+![Step 3: the Start editing button](../screenshots/guide-3-start.png)
 
-**4. Close the editor window.** The application reloads the room and the seats
+**4. Add the seats.** **+ Seat** adds one, drag it where it goes, and set its
+number and camera memory on the right (`0` = no camera yet).
+
+![Step 4: adding a seat in the editor](../screenshots/guide-4-add.png)
+
+**5. Press Save layout.** Nothing is written to the room until you do.
+
+![Step 5: the Save layout button](../screenshots/guide-5-save.png)
+
+**6. Close the editor window.** The application reloads the room and the seats
 are on the operator screen.
 
-![Step 4: the seats on the operator screen](../screenshots/guide-4-operator.png)
+![Step 6: the seats on the operator screen](../screenshots/guide-6-operator.png)
 
 ## What the editor will not do
 
