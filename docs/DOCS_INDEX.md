@@ -46,6 +46,7 @@ Read in this order. The first three are enough to get an appliance running.
 | Document | Use it for |
 |---|---|
 | [Operator guide](operate/OPERATOR_GUIDE.md) | Normal live operation, and the safety actions. |
+| [Drawing the hall layout](operate/HALL_LAYOUT_EDITOR.md) | How a hall draws its own seats on the appliance, step by step, and how the application picks it up. |
 | [Configuration guide](operate/CONFIGURATION_GUIDE.md) | YAML profiles, legacy migration and validation rules. |
 | [Config schema](operate/CONFIG_SCHEMA.md) | Field-level reference for `config.yaml`. |
 | [Known limitations](operate/KNOWN_LIMITATIONS.md) | What the product does not do yet, and the customer-readiness risks. |
