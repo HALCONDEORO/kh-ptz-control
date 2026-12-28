@@ -8,6 +8,20 @@ This project uses a simple versioning approach while it is still in early produc
 - Minor version: new features or significant refactors.
 - Major version: breaking changes for installation, configuration or customer deployments.
 
+## 1.2.6 (2026-12-28)
+
+### Fixed
+
+- A zoom that the STOP queue drained is no longer lost. The joystick sends a
+  STOP on release, and that STOP drains the camera queue and fails any zoom
+  still waiting in it, so the lens never moved and the operator pressed again.
+  A zoom that comes back failed is now sent once more, while an explicit STOP
+  ALL discards the intent instead of replaying it.
+- The zoom ring no longer lags the lens. The readback that paints the ring used
+  to wait 1500 ms for the lens to stop; it now reads at 600 ms and confirms once
+  more 900 ms later, so the ring follows the operator while a long travel that is
+  still in progress cannot leave it showing a stale position.
+
 ## 1.2.5 (2026-12-28)
 
 ### Fixed

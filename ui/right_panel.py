@@ -60,7 +60,12 @@ class RightPanel:
     # A confirmed absolute zoom is acknowledged before the lens stops moving.
     # Time an observation is held back so a mid-travel position never reaches
     # the zoom ring. Raise it if a full-range zoom is still travelling.
-    ZOOM_SETTLE_MS: ClassVar[int] = 1500
+    ZOOM_SETTLE_MS: ClassVar[int] = 600
+
+    #: A second read this much later confirms the lens has stopped. The first
+    #: read gets the ring moving with the operator instead of leaving it silent;
+    #: the second corrects it if a long travel was still in progress.
+    ZOOM_CONFIRM_MS: ClassVar[int] = 900
 
     # Default input map: (display label, cam_key). cam_key 0 = no camera on-air.
     # Labels sourced from domain.atem_constants — single source of truth.
@@ -426,6 +431,7 @@ class RightPanel:
             if _current_zoom_session() is None or mw._zoom_timer.isActive():
                 return
             self._zoom_observation_camera = camera_id
+            self._zoom_reads_left = 1
             self._zoom_settle_timer.start()
 
         self._zoom_dispatcher.settled.connect(_refresh_observed_zoom)
@@ -447,6 +453,11 @@ class RightPanel:
                 if callable(record_activity):
                     record_activity()
                 if self._motion_widget.isEnabled():
+                    # The first intent of a gesture is not a burst: sending it
+                    # now starts the lens on press instead of waiting for the
+                    # debounce to expire after the operator stops moving. Later
+                    # values still coalesce at the debounce interval, and an
+                    # in-flight command is left to the dispatcher's pending slot.
                     mw._zoom_timer.start()
 
         mw.ZoomSlider.valueChanged.connect(_zoom_value_changed)
@@ -466,7 +477,7 @@ class RightPanel:
         layout.addWidget(block)
 
     def _read_settled_zoom(self) -> None:
-        """Read observed zoom only once the lens has had time to stop."""
+        """Read observed zoom once the lens has had time to stop, then confirm."""
         mw = self._mw
         camera_id = getattr(self, '_zoom_observation_camera', None)
         self._zoom_observation_camera = None
@@ -476,6 +487,11 @@ class RightPanel:
             return
         if camera_id != ("cam1" if mw.Cam1.isChecked() else "cam2"):
             return
+        if getattr(self, '_zoom_reads_left', 0) > 0:
+            # One more read later: a long travel may still have been in progress.
+            self._zoom_reads_left -= 1
+            self._zoom_observation_camera = camera_id
+            self._zoom_settle_timer.start(self.ZOOM_CONFIRM_MS)
         # The target shown during a drag is intent, not a camera readback.
         # Even a failed/timed-out command may have moved the lens partially.
         mw._camera_port.invalidate_zoom(1 if camera_id == "cam1" else 2)
