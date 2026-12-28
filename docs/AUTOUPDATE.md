@@ -73,8 +73,14 @@ One line, run once on the appliance. It installs the newest published release
 (which is the one that carries the updater) and switches auto-update on:
 
 ```bash
-cd ~/khptz-1.2.4 && git fetch --tags origin && git checkout --detach "$(git tag -l 'v*' | sort -V | tail -1)" && sudo bash install_khptz_rpi.sh --wizard-user isl ; cd /opt/khptz && sudo python3 -m application.autoupdate_cli enable
+sudo systemctl stop khptz-control ; cd ~/khptz-1.2.4 && git fetch --tags origin && git checkout --detach "$(git tag -l 'v*' | sort -V | tail -1)" && sudo bash install_khptz_rpi.sh --wizard-user isl && cd /opt/khptz && sudo python3 -m application.autoupdate_cli enable ; sudo systemctl start khptz-control
 ```
+
+The two `;` are deliberate. The service is stopped first whatever happens, the
+install and the enable step are chained with `&&` so a failed install never
+reaches the enable step, and the last command always starts the service again —
+an appliance that ends the line stopped is worse than one that ends it on the
+old version.
 
 It prints `Version X.Y.Z (commit …)` from the installer and then
 `auto-update on: stable releases only, when nobody is using the cameras`.
