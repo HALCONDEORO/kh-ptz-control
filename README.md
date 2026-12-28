@@ -36,15 +36,73 @@ system or deploying ATEM support.
 
 ## Draw the room's layout
 
-The seats on the operator screen are drawn on the appliance itself, without
-touching code. Settings → Data → the layout editor button, sign in
-with the administrator password in the browser window that opens, add and drag
-the seats, save, and close the window: the application reloads the room from the
-saved layout.
+Six steps, each with the picture of the control to touch. Every picture is the
+real editor on a scratch layout with invented seats; no hall's own data appears
+in them.
 
-![Step 1: the layout editor button in the Data tab](docs/screenshots/guide-1-settings.png)
+### First, get the editor onto the appliance
 
-Step by step, with what the editor refuses to do and where the layout is stored:
+The layout editor ships inside the application, so an appliance on an older
+release needs the current one. One line on the appliance installs the newest
+published release:
+
+```bash
+sudo systemctl stop khptz-control ; cd ~/khptz-1.2.4 && git fetch --tags origin && git checkout --detach "$(git tag -l 'v*' | sort -V | tail -1)" && sudo bash install_khptz_rpi.sh --wizard-user isl ; sudo systemctl start khptz-control
+```
+
+The two `;` are deliberate: the service is stopped first whatever happens, the
+install is chained with `&&` so a failed checkout or install does not continue,
+and the last command always starts the service again. An appliance that ends the
+line stopped is worse than one that ends it on the old version.
+
+If something goes wrong, put the previous version back:
+
+```bash
+sudo bash /opt/khptz/runtime/installer/rollback.sh
+```
+
+It reads the previous ref recorded at install time, takes a safety backup and
+re-deploys that version. `--dry-run` shows what it would do; `--to v1.2.8` goes
+back to a named tag. The full procedure is in
+[Update and rollback](docs/install/UPDATE_ROLLBACK.md).
+
+### The six steps
+
+**1. Close the operator session, then open the editor.** Settings → Data tab →
+**Edit hall layout…**. The button refuses while an operator session is open.
+
+![Step 1: the Edit hall layout button in the Data tab](docs/screenshots/guide-1-settings.png)
+
+**2. Open the address it gives you.** In the browser on the appliance itself,
+not from another computer on the network, and sign in with the administrator
+password. The password is the one the setup wizard asked for.
+
+![Step 2: the address to open, and where the administrator password goes](docs/screenshots/guide-2-address.png)
+
+**3. Press Start editing.** Until you do, **+ Create block**, **+ Seat** and
+**Delete selection** stay greyed out: the editor opens read-only and this button
+takes the editing turn.
+
+![Step 3: the Start editing button, with the seat tools still greyed out](docs/screenshots/guide-3-start.png)
+
+**4. Add the seats.** **+ Seat** adds one; drag it where it goes, and set its
+number and its camera memory on the right. Camera memory `0` means no camera
+yet: the seat is drawn, but nothing frames it.
+
+![Step 4: adding a seat, with its number and camera memory on the right](docs/screenshots/guide-4-add.png)
+
+**5. Press Save layout.** Nothing is written to the room until you do.
+**Cancel and leave** gives up the editing turn and discards what you have not
+saved.
+
+![Step 5: the Save layout button](docs/screenshots/guide-5-save.png)
+
+**6. Close the editor window.** The application reloads the room and the seats
+are on the operator screen.
+
+![Step 6: the saved seats on the operator screen](docs/screenshots/guide-6-operator.png)
+
+What the editor refuses to do, and where the layout is stored:
 [Drawing the room layout](docs/operate/HALL_LAYOUT_EDITOR.md).
 
 ## Screenshots
