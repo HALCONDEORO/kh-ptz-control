@@ -31,7 +31,7 @@ w._refresh_zoom = Mock()
 panel = object.__new__(RightPanel); panel._mw = w; panel._container = QWidget()
 with patch('adapters.sim_mode.is_active', return_value=False):
     panel._add_ptz_block(QVBoxLayout(panel._container))
-w.ZoomSlider.setValue(77); w._zoom_timer.stop(); w._zoom_timer.timeout.emit()
+w.ZoomSlider.setValue(77); w._zoom_timer.stop()  # sent on press by the leading edge
 assert entered.wait(1)
 release.set()
 for _ in range(200):
