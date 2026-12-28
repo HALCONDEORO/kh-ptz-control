@@ -3,12 +3,17 @@
 How a product install updates itself from a published release, and what stops it
 from doing something worse than staying on the version it has.
 
-Status: implemented. The rules live in `application/autoupdate.py`, the cycle in
+Status: implemented. The operator updates from **Settings → Updates**, with two
+buttons. The daily automatic update exists as an option and is **off by
+default**; the button works whether or not it is on.
+
+The rules live in `application/autoupdate.py`, the cycle in
 `application/autoupdate_runner.py`, the appliance wiring in
-`application/autoupdate_cli.py`, and the units in
-`runtime/systemd/khptz-autoupdate.{service,timer}`. 52 tests cover the rules and
-the cycle, including a failed install, a failed health check and a failed
-rollback.
+`application/autoupdate_cli.py`, the panel in `ui/autoupdate_panel.py` with its
+wiring in `application/autoupdate_panel_wiring.py`, and the units in
+`runtime/systemd/khptz-autoupdate.{service,timer}`. 67 tests cover the rules,
+the cycle and the panel, including a failed install, a failed health check and a
+failed rollback.
 
 ## Trust model
 
@@ -67,28 +72,58 @@ Each refusal carries the reason in words, so `khptz autoupdate status` can say
 3. Record the outcome as JSON (status, from, to, rolled_back, reasons) and log
    it to the journal.
 
-## Activation and off switch
+## Updating from Settings
 
-One line, run once on the appliance. It installs the newest published release
-(which is the one that carries the updater) and switches auto-update on:
+The configuration dialog has an **Updates** section: the installed version, a
+*Check for updates* button, and an *Update now* button that stays disabled until
+a check has found a newer published release.
+
+- *Check for updates* only reads the published releases. It downloads nothing
+  and installs nothing.
+- *Update now* runs the same cycle as the timer: gate, download, digest, backup,
+  install, health check, rollback if the health check fails. It re-evaluates the
+  gate at the moment of the press, so pressing it during a session is refused
+  with the reason instead of interrupting the meeting.
+- The result is shown in the panel in words: up to date, a newer version
+  available, updated, rolled back, refused (with the reason), or an error.
+
+Neither button needs the timer, and neither needs any of the lines below.
+
+## Installing the version that carries the updater
+
+One line, run once on the appliance. It installs the newest published release,
+which is the one that carries the updater and the button. It leaves the daily
+timer **off**:
 
 ```bash
-sudo systemctl stop khptz-control ; cd ~/khptz-1.2.4 && git fetch --tags origin && git checkout --detach "$(git tag -l 'v*' | sort -V | tail -1)" && sudo bash install_khptz_rpi.sh --wizard-user isl && cd /opt/khptz && sudo python3 -m application.autoupdate_cli enable ; sudo systemctl start khptz-control
+sudo systemctl stop khptz-control ; cd ~/khptz-1.2.4 && git fetch --tags origin && git checkout --detach "$(git tag -l 'v*' | sort -V | tail -1)" && sudo bash install_khptz_rpi.sh --wizard-user isl ; sudo systemctl start khptz-control
 ```
 
 The two `;` are deliberate. The service is stopped first whatever happens, the
-install and the enable step are chained with `&&` so a failed install never
-reaches the enable step, and the last command always starts the service again —
-an appliance that ends the line stopped is worse than one that ends it on the
-old version.
+install is chained with `&&` so a failed checkout or install does not continue,
+and the last command always starts the service again. An appliance that ends the
+line stopped is worse than one that ends it on the old version.
 
-It prints `Version X.Y.Z (commit …)` from the installer and then
-`auto-update on: stable releases only, when nobody is using the cameras`.
+It prints `Version X.Y.Z (commit …)` from the installer. Updates are then in
+Settings, on demand, and nothing runs by itself.
 
-From then on the timer fires once a day at 03:30 (with up to 30 minutes of
-jitter) and the gate decides whether that particular night is safe.
+## Turning the daily timer on (optional)
 
-Off, for good:
+Only for an appliance nobody presses buttons on. This is the one line that
+switches the automatic update on:
+
+```bash
+cd /opt/khptz && sudo python3 -m application.autoupdate_cli enable
+```
+
+It prints `auto-update on: stable releases only, when nobody is using the
+cameras`. From then on the timer fires once a day at 03:30 (with up to 30
+minutes of jitter, and once at the next boot if the appliance was off) and the
+gate decides whether that particular night is safe. A meeting does not trip the
+gate by itself; an open session, a queued command, a session that is due, a
+blocking doctor failure or less than 15 minutes of quiet does.
+
+Off again, for good:
 
 ```bash
 cd /opt/khptz && sudo python3 -m application.autoupdate_cli disable
