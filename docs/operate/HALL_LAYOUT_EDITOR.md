@@ -19,7 +19,7 @@ layout. No hall's own data appears in it.
 
 One line per step. The number on each picture marks the control to touch.
 
-**1. Open the editor.** Settings -> Data tab -> **Edit hall layout...**. End any
+**1. Open the editor.** Settings → Data tab → **Edit hall layout…**. End any
 operator session first: the button refuses while one is open.
 
 ![Step 1: the Edit hall layout button in the Data tab](../screenshots/guide-1-settings.png)
