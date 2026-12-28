@@ -12,7 +12,7 @@ cameras:
   - id: platform
     role: platform
     name: "Main Platform"
-    ip: "172.16.1.11"
+    ip: "192.168.1.11"
     visca_id: "81"
 
 atem:
