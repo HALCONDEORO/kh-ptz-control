@@ -57,6 +57,11 @@ class RightPanel:
         "}"
     )
 
+    # A confirmed absolute zoom is acknowledged before the lens stops moving.
+    # Time an observation is held back so a mid-travel position never reaches
+    # the zoom ring. Raise it if a full-range zoom is still travelling.
+    ZOOM_SETTLE_MS: ClassVar[int] = 1500
+
     # Default input map: (display label, cam_key). cam_key 0 = no camera on-air.
     # Labels sourced from domain.atem_constants — single source of truth.
     _DEFAULT_ATEM_INPUT_MAP: ClassVar[dict] = {
@@ -128,6 +133,9 @@ class RightPanel:
             and not getattr(self._mw, '_shutting_down', False))
         if not connected:
             self._mw._zoom_timer.stop()
+            settle = getattr(self, '_zoom_settle_timer', None)
+            if settle is not None:
+                settle.stop()
 
     # ── Fondo exterior oscuro ─────────────────────────────────────────────────
 
@@ -403,15 +411,22 @@ class RightPanel:
 
         self._zoom_dispatcher = ZoomDispatcher(_current_zoom_session, block)
 
+        # VISCA acknowledges an absolute zoom before the lens has travelled.
+        # Reading the position at ACK time returns an intermediate value and the
+        # ring snaps back to it, so the operator's press looks ignored and he
+        # presses again. Keep the intent on screen and read once the lens has
+        # had time to stop.
+        self._zoom_observation_camera = None
+        self._zoom_settle_timer = QtCore.QTimer(block)
+        self._zoom_settle_timer.setSingleShot(True)
+        self._zoom_settle_timer.setInterval(self.ZOOM_SETTLE_MS)
+        self._zoom_settle_timer.timeout.connect(self._read_settled_zoom)
+
         def _refresh_observed_zoom(camera_id):
-            if (_current_zoom_session() is None or mw._zoom_timer.isActive()
-                    or camera_id != ("cam1" if mw.Cam1.isChecked() else "cam2")):
+            if _current_zoom_session() is None or mw._zoom_timer.isActive():
                 return
-            # The target shown during a drag is intent, not a camera readback.
-            # Even a failed/timed-out command may have moved the lens partially.
-            mw._camera_port.invalidate_zoom(1 if camera_id == "cam1" else 2)
-            self._set_zoom_confirmation(False)
-            mw._refresh_zoom()
+            self._zoom_observation_camera = camera_id
+            self._zoom_settle_timer.start()
 
         self._zoom_dispatcher.settled.connect(_refresh_observed_zoom)
 
@@ -449,6 +464,23 @@ class RightPanel:
             attach_sim_debug_panel(bl, mw)
 
         layout.addWidget(block)
+
+    def _read_settled_zoom(self) -> None:
+        """Read observed zoom only once the lens has had time to stop."""
+        mw = self._mw
+        camera_id = getattr(self, '_zoom_observation_camera', None)
+        self._zoom_observation_camera = None
+        if camera_id is None or getattr(mw, '_shutting_down', False):
+            return
+        if not mw.session_active or mw._zoom_timer.isActive():
+            return
+        if camera_id != ("cam1" if mw.Cam1.isChecked() else "cam2"):
+            return
+        # The target shown during a drag is intent, not a camera readback.
+        # Even a failed/timed-out command may have moved the lens partially.
+        mw._camera_port.invalidate_zoom(1 if camera_id == "cam1" else 2)
+        self._set_zoom_confirmation(False)
+        mw._refresh_zoom()
 
     def _set_zoom_confirmation(self, confirmed: bool) -> None:
         """An intent percentage is not a camera observation after settle."""

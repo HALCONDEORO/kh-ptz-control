@@ -31,6 +31,7 @@ def feedback(pct):
 w._set_zoom_feedback=feedback
 feedback(77)
 panel._zoom_dispatcher.settled.emit('cam1')
+panel._zoom_settle_timer.timeout.emit()
 assert 'unconfirmed' in w.ZoomValueLabel.toolTip().lower()
 assert panel._zoom_status_label.text()=='ZOOM ?'
 assert '#AAAAAA' in w.ZoomValueLabel.styleSheet()
