@@ -64,7 +64,7 @@ class BoundedEditorServer(ThreadingHTTPServer):
 
 
 
-def make_handler(editor, origin, *, clock=time.monotonic, authenticator=None):
+def make_handler(editor, origin, *, clock=time.monotonic, authenticator=None, info=None):
     sessions = {}
     session_mutex = threading.Lock()
     authenticated = {}
@@ -166,7 +166,8 @@ def make_handler(editor, origin, *, clock=time.monotonic, authenticator=None):
                 if not self.session() or self.headers.get("X-KH-Editor") != "1":
                     return self.send_result(403, {"error": "session_required"})
                 return self.send_result(200, {"authentication_required": authenticator is not None,
-                                              "authenticated": self.authenticated()})
+                                              "authenticated": self.authenticated(),
+                                              **(info or {})})
             if path == "/api/layout":
                 if not self.authenticated():
                     return self.send_result(401, {"error": "admin_login_required"})
@@ -196,7 +197,7 @@ def make_handler(editor, origin, *, clock=time.monotonic, authenticator=None):
                     session = secrets.token_urlsafe(32)
                     sessions[session] = clock()
             content = (ASSETS / name).read_bytes()
-            if path == "/" and authenticator is not None:
+            if path == "/" and authenticator is not None and not info:
                 content = content.replace(b"WEB EDITOR \xc2\xb7 PHASE 1", b"WEB EDITOR \xc2\xb7 HTTPS LAN TEST")
             self.send_result(200, content, mime,
                              cookie=session if path == "/" else None)

@@ -23,6 +23,7 @@ with warnings.catch_warnings():
     warnings.simplefilter("ignore", DeprecationWarning)
     from data_paths import migrate_legacy_files
 from app_version import app_version_label
+from application.layout_gate import hold_operator_app
 from core.logging_utils import install_repeated_message_filter
 from ui.main_window import MainWindow
 from adapters.power_management import disable_screen_blanking
@@ -73,6 +74,12 @@ def main():
                 "Startup step %s failed (continuing): %s",
                 getattr(_step, "__name__", _step), exc, exc_info=True,
             )
+
+    # A standalone layout editor must not publish while this app is running.
+    try:
+        hold_operator_app()
+    except (OSError, ValueError):
+        logger.warning("Could not lock the hall layout", exc_info=True)
 
     app = None
     try:

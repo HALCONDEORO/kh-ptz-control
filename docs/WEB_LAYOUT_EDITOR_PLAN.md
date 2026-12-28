@@ -68,6 +68,56 @@ with overlapping seats is allowed in phase1; overlap review/warnings are later g
 - OS process ownership, resource limits, shutdown, install/package assets and backup
   policy must be reviewed before enabling LAN. No internet port exposure.
 
+## Phase 2 status
+
+Closed in code and automated tests (synthetic data only):
+
+- [x] Production mode on the hall master (`application/production_layout_editor.py`): same
+  revision, writer lease and exact previous copy (`<data>/layout_history/`).
+- [x] Explicit administrator authentication, expiry, rate limit, host/origin and CSRF header
+  checks, on loopback too; TLS on the LAN with an installer certificate.
+- [x] One server owns the master (`.layout-editor.lock`); no all-interface listener,
+  firewall change, installed service or start at boot.
+- [x] Entry from the Qt administrator screen (Settings → Data → Edit hall layout). Closing it
+  stops the server and rebuilds the seat buttons.
+- [x] Saving is blocked during an operator session, including one starting mid-request
+  (`application/layout_gate.py`). A standalone server also refuses while the app runs.
+- [x] Seat names follow the stable seat ID; removed seats are unassigned, reported and copied.
+- [x] No camera imports or CALL/SET/PTZ dispatch from the editor.
+- [x] Explicit camera memory per seat (manual or "Assign free memories"); platform memories
+  1, 2, 3, 132 and duplicates are rejected; changed seats lose `calibrated`.
+
+Schema stays at v1: it already stores ID, label and preset separately, so no layout migration
+is needed. The only data migration is legacy numeric name keys to seat IDs (idempotent).
+
+Still open:
+
+- [ ] Raspberry Pi validation (#381): touchscreen, browser over the fullscreen app, LAN
+  certificate trust on a real laptop, file permissions between identities.
+- [ ] Camera validation: CALL/SET of new and reused memories. A reused memory still holds its
+  old position until SET; the app does not yet warn per seat.
+- [ ] GUI user mode: administrator verification is unavailable there, so the editor is too.
+- [ ] Installer support for writing `layout_editor.json` and placing certificates.
+- [ ] Retention of `layout_history/` (not pruned, not part of backup ZIPs).
+- [ ] Editor preview does not show platform controls or side panel areas (phase 3).
+- [ ] Independent review before merge.
+
+### Running it
+
+From the app: sign in as administrator, Settings → Data → Edit hall layout.
+
+With the app closed: `python3 -m runtime.layout_editor` (as the application user).
+
+For LAN access the installer creates `<config_dir>/layout_editor.json` (default
+`/etc/khptz/`), with a certificate and key readable by the application user:
+
+```json
+{"bind": "192.168.1.20", "port": 8766, "certificate": "/path/server.pem",
+ "private_key": "/path/server-key.pem"}
+```
+
+Without that file the editor listens on `http://127.0.0.1:8765` only.
+
 ## Phase 3: production model and commissioning
 
 - Separate persistent seat identity from label and camera preset in all UI paths.
@@ -122,10 +172,8 @@ SameSite=Strict and Secure over HTTPS; each tab still owns its separate writer
 lease. TLS handshakes run under the same bounded-worker/deadline policy rather
 than blocking acceptance of other requests.
 
-This is not customer deployment readiness. Remaining gates include integration
-with the operator process, safe session exclusion, live seat identity/presets,
-trusted certificates on real equipment, an administrator-only entry in Qt and
-installation/rollback/hardware tests. Do not proxy the unauthenticated loopback
+This sandbox is not customer deployment readiness; see "Phase 2 status" below for
+the production mode and its open gates. Do not proxy the unauthenticated loopback
 prototype to make it reachable remotely.
 
 Authenticated HTTPS test mode clears the local draft, history, selection and rendered

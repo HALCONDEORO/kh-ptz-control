@@ -8,6 +8,7 @@ import stat
 import secrets
 import threading
 import time
+from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -129,6 +130,7 @@ class WebLayoutEditor:
         self._owner = None
         self._deadline = 0
         self._generation = None
+        self._closed = False
         self._service = LayoutService(self.path, legacy_positions={})
 
     def initialize(self):
@@ -141,10 +143,29 @@ class WebLayoutEditor:
 
     def _current(self):
         # No automatic default recovery: a corrupt master must be surfaced.
-        check_workspace_tree(self.path.parent)
+        self._check_master()
         content = self.path.read_bytes()
         document = validate_document(json.loads(content))
         return document, hashlib.sha256(content).hexdigest()
+
+    # Extension points; the sandbox keeps these defaults.
+    def _check_master(self):
+        check_workspace_tree(self.path.parent)
+
+    def _publish_gate(self):
+        return nullcontext()
+
+    def _prepare(self, previous, document):
+        return document
+
+    def _before_publish(self, previous, document, revision):
+        """Return (extra response fields, undo callable)."""
+        return {}, lambda: None
+
+    def close(self):
+        """Wait for an in-flight save and refuse any later one."""
+        with self._mutex:
+            self._closed = True
 
     def _owns(self, session):
         return self._owner == session and self.clock() < self._deadline
@@ -184,19 +205,30 @@ class WebLayoutEditor:
 
     def save(self, session, revision, document, generation):
         with self._mutex:
+            if self._closed:
+                raise EditorError("editor_closed", 503)
             self._require(session, generation)
-            _, current = self._current()
-            if not isinstance(revision, str) or not secrets.compare_digest(current, revision):
-                raise EditorError("revision_conflict")
-            document = validate_document(document)
-            # Preserve exact previous bytes before publication. Never overwrite history.
-            self.backups.mkdir(exist_ok=True)
-            backup = self.backups / (current + ".json")
-            old_bytes = self.path.read_bytes()
-            preserve_snapshot(backup, old_bytes)
-            layout = self._service._deserialize(document)
-            if not self._service.save(layout):
-                raise EditorError("save_failed", 500)
-            canonical, saved = self._current()
-            self._deadline = self.clock() + self.lease_seconds
-            return {"revision": saved, "backup": backup.name, "saved": True, "document": canonical}
+            with self._publish_gate():
+                previous, current = self._current()
+                if not isinstance(revision, str) or not secrets.compare_digest(current, revision):
+                    raise EditorError("revision_conflict")
+                document = self._prepare(previous, validate_document(document))
+                # Preserve exact previous bytes before publication. Never overwrite history.
+                self.backups.mkdir(exist_ok=True)
+                backup = self.backups / (current + ".json")
+                preserve_snapshot(backup, self.path.read_bytes())
+                layout = self._service._deserialize(document)
+                extra, undo = self._before_publish(previous, document, current)
+                published = False
+                try:
+                    published = self._service.save(layout)
+                finally:
+                    # Undo companions only when the master was really not replaced.
+                    if not published and self._current()[1] == current:
+                        undo()
+                if not published:
+                    raise EditorError("save_failed", 500)
+                canonical, saved = self._current()
+                self._deadline = self.clock() + self.lease_seconds
+                return {**extra, "revision": saved, "backup": backup.name, "saved": True,
+                        "document": canonical}

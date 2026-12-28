@@ -18,7 +18,15 @@ from ui.styles import MUTED as _C_MUTED
 
 
 def build_data_tab(dialog, data_layout, mw, panel_layout):
-    """Populate the Data tab: backup/restore and the About card."""
+    """Populate the Data tab: hall layout, backup/restore and the About card."""
+    from ui.layout_editor_dialog import open_layout_editor
+
+    hall = panel_layout(data_layout, 'Hall Layout')
+    btn_layout = dialog._btn('Edit hall layout…', variant='primary')
+    btn_layout.setToolTip('Add, move and rename seats (Administrator)')
+    btn_layout.clicked.connect(lambda: open_layout_editor(mw, dialog))
+    hall.addWidget(btn_layout)
+
     layout = panel_layout(data_layout, 'Data Backup', badge_text='JSON · settings', badge_kind='muted')
 
     backup_desc = QLabel(

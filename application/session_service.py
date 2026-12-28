@@ -13,6 +13,7 @@ import threading
 import uuid
 from typing import Optional, TYPE_CHECKING
 
+from application import layout_gate
 from application.session_marker import clear_session_marker, mark_session_active
 from domain.time_utils import utc_now_iso as _utc_now
 
@@ -58,6 +59,7 @@ class SessionService:
         self._chairman: Optional[str] = None
         self._session_id: Optional[str] = None
         self._power_generation = 0
+        self._layout_lock: Optional[int] = None
         # Worker-only lock: lifecycle callbacks must never wait on network I/O.
         self._power_command_lock = threading.Lock()
 
@@ -117,6 +119,8 @@ class SessionService:
 
     def start(self) -> None:
         """Envía Power ON a todas las cámaras. QTimer para Home lo gestiona SessionController."""
+        # Taken first: a hall-layout publication can never overlap a session.
+        self._block_layout_changes()
         self._power_generation += 1
         self._session_id = f"session-{uuid.uuid4().hex[:12]}"
         # _active ANTES de lanzar el hilo: si no, el chequeo de cancelación del
@@ -222,6 +226,7 @@ class SessionService:
                 # Poll cancellation is cleanup, not a gate for standby or for
                 # clearing the session's runtime state.
                 logger.exception("SessionService: cancel_polls raised for %s", cam_id)
+        self._allow_layout_changes()
         if power_off:
             self._standby_thread = self._standby_all_async()
         self._sync_active(False)
@@ -245,6 +250,7 @@ class SessionService:
         """
         self._power_generation += 1
         self._active = False
+        self._allow_layout_changes()
         self._sync_active(False)
         self._chairman = None
         self._sync_chairman(None)
@@ -254,6 +260,20 @@ class SessionService:
         except OSError:
             logger.warning("SessionService: no se pudo borrar marcador de sesión (safety reset)")
         logger.info("SessionService: runtime state cleared (safety reset)")
+
+    # ── Hall layout exclusion ─────────────────────────────────────────────────
+
+    def _block_layout_changes(self) -> None:
+        self._allow_layout_changes()
+        try:
+            self._layout_lock = layout_gate.wait_shared(
+                layout_gate.data_file(layout_gate.SESSION_LOCK))
+        except (OSError, ValueError):
+            logger.warning("SessionService: could not lock the hall layout", exc_info=True)
+
+    def _allow_layout_changes(self) -> None:
+        layout_gate.release(self._layout_lock)
+        self._layout_lock = None
 
     # ── Internal ──────────────────────────────────────────────────────────────
 
