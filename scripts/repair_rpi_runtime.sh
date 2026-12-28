@@ -130,8 +130,27 @@ if [[ "${GUI_MODE}" != "user" ]] && ! command -v xhost >/dev/null 2>&1; then
     command -v apt-get >/dev/null 2>&1 \
         || fail "xhost is missing. Install x11-xserver-utils and re-run."
     info "Installing scoped X11 authorization support..."
-    DEBIAN_FRONTEND=noninteractive apt-get update
-    DEBIAN_FRONTEND=noninteractive apt-get install -y x11-xserver-utils
+    # A Bullseye appliance whose sources.list still points at deb.debian.org
+    # gets 404s there: the release moved to archive.debian.org. That is an
+    # operating-system fact, not a reason to abort an install half way, so a
+    # failed apt run is a warning with the fix in it, and the only fatal case
+    # is xhost still missing afterwards.
+    apt_log="$(mktemp)"
+    if ! DEBIAN_FRONTEND=noninteractive apt-get update >"${apt_log}" 2>&1; then
+        if grep -q "404" "${apt_log}"; then
+            warn "apt-get update returned 404s: this Bullseye install points at deb.debian.org, which no longer serves it."
+            warn "Either install x11-xserver-utils by hand, or switch the sources to archive.debian.org:"
+            warn "  sudo sed -i 's|deb.debian.org|archive.debian.org|; s|security.debian.org|archive.debian.org|' /etc/apt/sources.list"
+            warn "  sudo apt-get -o Acquire::Check-Valid-Until=false update"
+        else
+            warn "apt-get update failed; see ${apt_log}"
+        fi
+    elif ! DEBIAN_FRONTEND=noninteractive apt-get install -y x11-xserver-utils >>"${apt_log}" 2>&1; then
+        warn "apt-get install x11-xserver-utils failed; see ${apt_log}"
+    fi
+    command -v xhost >/dev/null 2>&1 \
+        || fail "xhost is still missing. Install x11-xserver-utils and re-run."
+    rm -f "${apt_log}"
 fi
 
 WIZARD_HOME="$(getent passwd "${WIZARD_USER}" | cut -d: -f6)"

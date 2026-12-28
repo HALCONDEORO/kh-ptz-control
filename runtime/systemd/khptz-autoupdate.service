@@ -1,0 +1,23 @@
+# khptz-autoupdate.service — one auto-update cycle, decided and executed by
+# application/autoupdate_cli.py. Type=oneshot: the timer starts it, it finishes
+# and it is gone. It is never started by hand in normal use; `khptz` runs the
+# same cycle with `python3 -m application.autoupdate_cli run`.
+[Unit]
+Description=KH PTZ Control auto-update cycle
+Documentation=https://github.com/HALCONDEORO/kh-ptz-control/blob/main/docs/AUTOUPDATE.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/khptz/.provisioned
+ConditionPathExists=!/etc/khptz/autoupdate.disabled
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/khptz
+ExecStart=/usr/bin/python3 -m application.autoupdate_cli run
+# A cycle that fails leaves the appliance on a working version; the timer tries
+# again on its next fire. It never restarts in a loop.
+TimeoutStartSec=2400
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=khptz-autoupdate
