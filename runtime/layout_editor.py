@@ -68,11 +68,11 @@ class EditorHost:
                 self._server, self.url = build_lan_server(
                     self._editor, address=lan["bind"], port=lan["port"],
                     certificate=lan["certificate"], private_key=lan["private_key"],
-                    authenticator=self.authenticator, info=_INFO)
+                    authenticator=self.authenticator, info=dict(_INFO, sandbox=self.standalone))
             else:
                 self.url = f"http://127.0.0.1:{self.port}"
                 self._server = BoundedEditorServer(("127.0.0.1", self.port), make_handler(
-                    self._editor, self.url, authenticator=self.authenticator, info=_INFO))
+                    self._editor, self.url, authenticator=self.authenticator, info=dict(_INFO, sandbox=self.standalone)))
             threading.Thread(target=self._server.serve_forever, daemon=True,
                              name="LayoutEditor").start()
         except BaseException:
