@@ -62,8 +62,20 @@ def _show_notice(notice: QLabel, hide_timer: QtCore.QTimer, text: str) -> None:
     hide_timer.start()  # restart: an earlier failure never hides a later one
 
 
+def discard_zoom_intent(window) -> None:
+    """STOP ALL is an explicit end of the zoom intent: never replay it."""
+    panel = getattr(window, "_right_panel", None)
+    dispatcher = getattr(panel, "_zoom_dispatcher", None)
+    discard = getattr(dispatcher, "discard_intent", None)
+    if callable(discard):
+        discard()
+
+
 def request_camera_stop(window):
     """Retire queued movements, then attempt STOP for every configured camera."""
+    # Before the stops: an in-flight zoom must not be retried once the
+    # operator has asked for everything to stop.
+    discard_zoom_intent(window)
     bus = getattr(window, "_bus", None)
     if bus is not None:
         for cam in (1, 2):
