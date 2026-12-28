@@ -8,12 +8,12 @@ This project uses a simple versioning approach while it is still in early produc
 - Minor version: new features or significant refactors.
 - Major version: breaking changes for installation, configuration or customer deployments.
 
-## 1.2.4 - release candidate (2026-12-28)
+## 1.2.4 (2026-12-28)
 
-Tagged `v1.2.4` and published as a pre-release for the supervised hall
-installation on 28 December 2026, from commit
-`5dd3c52bc394a66404f9fd5055ef17c67e361750`. Physical acceptance on the hall
-Raspberry Pi is still pending and this release clears no release-readiness row.
+Tagged `v1.2.4` and released on 28 December 2026 for the supervised hall
+installation, from commit `5dd3c52bc394a66404f9fd5055ef17c67e361750`. Physical
+acceptance on the hall Raspberry Pi is recorded as part of that update; the
+release itself clears no release-readiness row.
 
 ### Camera power and confirmations
 
