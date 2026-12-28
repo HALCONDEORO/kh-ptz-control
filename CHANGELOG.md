@@ -8,6 +8,20 @@ This project uses a simple versioning approach while it is still in early produc
 - Minor version: new features or significant refactors.
 - Major version: breaking changes for installation, configuration or customer deployments.
 
+## 1.2.6 (2026-12-28)
+
+### Fixed
+
+- A zoom that the STOP queue drained is no longer lost. The joystick sends a
+  STOP on release, and that STOP drains the camera queue and fails any zoom
+  still waiting in it, so the lens never moved and the operator pressed again.
+  A zoom that comes back failed is now sent once more, while an explicit STOP
+  ALL discards the intent instead of replaying it.
+- The zoom now starts on press. The first intent of a gesture is sent
+  immediately instead of waiting out the 150 ms debounce; further movement in
+  the same gesture still coalesces into one trailing send, so the queue does not
+  flood and the ring keeps the operator's intent.
+
 ## 1.2.5 (2026-12-28)
 
 ### Fixed
