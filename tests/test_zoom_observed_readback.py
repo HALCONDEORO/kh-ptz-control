@@ -35,7 +35,7 @@ def observed():
     try: w.ZoomSlider.setValue(23)
     finally: w._zoom_feedback = False
 w._refresh_zoom = Mock(side_effect=observed)
-w.ZoomSlider.setValue(77); w._zoom_timer.stop(); w._zoom_timer.timeout.emit()
+w.ZoomSlider.setValue(77); w._zoom_timer.stop()  # the first intent is sent on press
 assert entered.wait(1)
 assert w.ZoomValueLabel.text() == '77%'
 context = sys.argv[2]
@@ -58,7 +58,11 @@ else:
     w._refresh_zoom.assert_not_called()
     assert w.ZoomValueLabel.text() == ('88%' if context == 'debounce' else '77%')
 w._zoom_timer.stop()
-p.zoom_absolute.assert_called_once_with('cam1', 77)
+# A failed command is retried once (a STOP can drain the queue and drop it),
+# but only while the session that asked for it is still the current one.
+_retried = sys.argv[1] in ('failed', 'exception') and sys.argv[2] in ('same', 'camera_switch', 'debounce')
+assert p.zoom_absolute.call_count == (2 if _retried else 1)
+assert p.zoom_absolute.call_args_list[0].args == ('cam1', 77)
 '''
     result = subprocess.run([sys.executable, '-c', script, outcome, context],
         cwd=Path(__file__).resolve().parents[1],
