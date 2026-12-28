@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Iterable, Optional, Sequence
+from typing import Optional, Sequence
 
 #: Only this repository may supply an update. Changing it is a code change.
 PINNED_REPO = "HALCONDEORO/kh-ptz-control"
