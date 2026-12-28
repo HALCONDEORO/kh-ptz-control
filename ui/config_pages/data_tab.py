@@ -127,7 +127,7 @@ def build_data_tab(dialog, data_layout, mw, panel_layout):
     import platform as _platform
     layout.addWidget(dialog._info_line('Host', _platform.node() or 'Unknown'))
 
-    btn_help = dialog._btn('Help & Documentation', variant='ghost', height=40, icon='help')
+    btn_help = dialog._btn('Help && Documentation', variant='ghost', height=40, icon='help')
     btn_help.clicked.connect(mw._dialogs.HelpMsg)
     layout.addWidget(btn_help, 0, Qt.AlignRight)
 

@@ -71,7 +71,11 @@ The release should use a reviewed dependency set. Do not let customer installs f
 Before creating a tag:
 
 ```text
-[ ] VERSION contains the intended release version.
+[ ] VERSION contains the intended release version — the tag you are about to
+      publish, exactly. The application shows this number in Settings and the
+      update panel compares it with the published releases, so a VERSION that
+      lags the tag makes an up-to-date appliance keep offering the update it
+      already has. Check with `python3 -m runtime.cli version`.
 [ ] CHANGELOG or release notes are updated.
 [ ] docs/operate/KNOWN_LIMITATIONS.md is current.
 [ ] docs/install/RELEASE_CHECKLIST.md has been reviewed.
