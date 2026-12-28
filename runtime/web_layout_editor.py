@@ -197,8 +197,6 @@ def make_handler(editor, origin, *, clock=time.monotonic, authenticator=None, in
                     session = secrets.token_urlsafe(32)
                     sessions[session] = clock()
             content = (ASSETS / name).read_bytes()
-            if path == "/" and authenticator is not None and not info:
-                content = content.replace(b"WEB EDITOR \xc2\xb7 PHASE 1", b"WEB EDITOR \xc2\xb7 HTTPS LAN TEST")
             self.send_result(200, content, mime,
                              cookie=session if path == "/" else None)
 
