@@ -35,7 +35,7 @@ from application.autoupdate import (
     UpdateOutcome,
     summarise,
 )
-from application.autoupdate_runner import Runner, rollback_target
+from application.autoupdate_runner import Runner
 
 API = "https://api.github.com"
 STATE_FILE = Path("/var/lib/khptz/autoupdate.json")
@@ -49,12 +49,19 @@ def _log(message: str) -> None:
     print(message, flush=True)
 
 
+def _require_https(url: str) -> str:
+    """Refuse anything but HTTPS: a redirect to http:// or file:// is not a release."""
+    if not (url or "").startswith("https://"):
+        raise Refused(f"refusing a non-HTTPS URL: {url!r}")
+    return url
+
+
 def _get_json(url: str, *, timeout: float = 20.0):
-    request = urllib.request.Request(url, headers={
+    request = urllib.request.Request(_require_https(url), headers={
         "Accept": "application/vnd.github+json",
         "User-Agent": "khptz-autoupdate",
     })
-    with urllib.request.urlopen(request, timeout=timeout) as response:   # noqa: S310
+    with urllib.request.urlopen(request, timeout=timeout) as response:  # nosec B310
         return json.load(response)
 
 
@@ -194,8 +201,9 @@ def fetch_ancestry(tag: str) -> bool:
 
 def download(candidate: Candidate, workdir: Path) -> Path:
     target = Path(workdir) / f"{candidate.tag}.tar.gz"
-    request = urllib.request.Request(candidate.archive_url, headers={"User-Agent": "khptz-autoupdate"})
-    with urllib.request.urlopen(request, timeout=120) as response, target.open("wb") as handle:  # noqa: S310
+    request = urllib.request.Request(_require_https(candidate.archive_url),
+                                     headers={"User-Agent": "khptz-autoupdate"})
+    with urllib.request.urlopen(request, timeout=120) as response, target.open("wb") as handle:  # nosec B310
         shutil.copyfileobj(response, handle)
     return target
 
