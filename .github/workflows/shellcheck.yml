@@ -48,9 +48,17 @@ jobs:
           done < <(find . -type f -name '*.sh' -not -path './.git/*')
           exit "${status}"
 
+      # The ShellCheck release is pinned on purpose. The action installs
+      # "latest" by default, so a new ShellCheck can turn an unchanged script
+      # red overnight: 0.11 added SC2337 ("in pipefail mode the exit code of
+      # grep -q is subject to a race"), which fires on 17 lines that have been
+      # on main for months and is nothing to do with the change under review.
+      # v0.10.0 is the release this repository was green on. Raising it is its
+      # own change: rewrite those grep -q calls first, or take the warnings in
+      # one reviewed pass, and move the pin with them.
       - name: Run ShellCheck
         uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38 # 2.0.0
         with:
           scandir: "."
           severity: warning
-
+          version: "v0.10.0"
