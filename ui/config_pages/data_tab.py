@@ -120,4 +120,21 @@ def build_data_tab(dialog, data_layout, mw, panel_layout):
     btn_help.clicked.connect(mw._dialogs.HelpMsg)
     layout.addWidget(btn_help, 0, Qt.AlignRight)
 
+    # ── Actualizaciones ───────────────────────────────────────────────
+    # The automatic path is a timer with a gate (docs/AUTOUPDATE.md). This is the
+    # same cycle behind a button, for an operator standing in front of the
+    # appliance who wants to see for himself that it is up to date.
+    try:
+        from ui.autoupdate_panel import build_autoupdate_section
+        from application.autoupdate_panel_wiring import update_panel_callables
+        _check, _update = update_panel_callables()
+        dialog.autoupdate_panel = build_autoupdate_section(
+            panel_layout(data_layout, 'Updates', badge_text='off by default', badge_kind='muted'),
+            current_version=_ver_text, check=_check, update=_update,
+        )
+    except Exception as exc:                      # noqa: BLE001 — never block the dialog
+        _lbl = QLabel(f'Updates are unavailable on this install ({exc}).')
+        _lbl.setWordWrap(True)
+        data_layout.addWidget(_lbl)
+
     data_layout.addStretch()
