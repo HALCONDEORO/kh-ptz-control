@@ -27,7 +27,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = REPO_ROOT / "scripts" / "validate_rpi_deployment.sh"
 STATE_LIB = REPO_ROOT / "scripts" / "lib" / "install_state.sh"
-DOCS = REPO_ROOT / "docs" / "INSTALL_RPI.md"
+DOCS = REPO_ROOT / "docs" / "install" / "INSTALL_RPI.md"
 
 
 @pytest.fixture(scope="module")
