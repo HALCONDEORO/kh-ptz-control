@@ -42,7 +42,7 @@ with the administrator password in the browser window that opens, add and drag
 the seats, save, and close the window: the application reloads the room from the
 saved layout.
 
-![The layout editor with twelve invented seats](docs/screenshots/08-room-layout-editor.png)
+![Step 1: the layout editor button in the Data tab](docs/screenshots/guide-1-settings.png)
 
 Step by step, with what the editor refuses to do and where the layout is stored:
 [Drawing the room layout](docs/operate/HALL_LAYOUT_EDITOR.md).

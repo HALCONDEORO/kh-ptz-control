@@ -17,24 +17,27 @@ layout. No hall's own data appears in it.
 
 ## Steps
 
-1. On the appliance, open **Settings** and go to the **Data** tab.
-2. In the **Hall Layout** panel, press **Edit hall layout…**. If the button is
-   missing, the application is not in administrator mode.
-3. A small window opens with an address such as `http://127.0.0.1:8765`. Open
-   that address in the browser on the appliance itself, or on a computer in the
-   hall network if the network editor has been switched on.
-4. Sign in with the administrator password.
-5. Press **Start editing**. Then:
-   - **+ Seat** adds a seat in the middle of the hall.
-   - Drag a seat to move it. The grid helps you line them up.
-   - With a seat selected, the right-hand panel sets its **number or label** and
-     its **camera memory**. `0` means the seat has no camera of its own yet.
-   - **Delete selection** removes the selected seat. **Undo** and **Redo** step
-     back and forward.
-6. Press **Save**. The revision is stored and a backup of the previous one is
-   kept.
-7. Close the editor window. The application reloads the seats from the saved
-   layout, so the operator screen already shows the new hall.
+One line per step. The number on each picture marks the control to touch.
+
+**1. Open the editor.** Settings → Data tab → **Edit hall layout…**. End any
+operator session first: the button refuses while one is open.
+
+![Step 1: the Edit hall layout button in the Data tab](../screenshots/guide-1-settings.png)
+
+**2. Open the address it gives you.** In the browser on the appliance, and sign
+in with the administrator password.
+
+![Step 2: the address to open](../screenshots/guide-2-address.png)
+
+**3. Draw the room.** **+ Seat** adds a seat, drag it where it goes, and set its
+number and its camera memory on the right (`0` = no camera yet). Then **Save**.
+
+![Step 3: adding a seat in the editor](../screenshots/guide-3-draw.png)
+
+**4. Close the editor window.** The application reloads the room and the seats
+are on the operator screen.
+
+![Step 4: the seats on the operator screen](../screenshots/guide-4-operator.png)
 
 ## What the editor will not do
 
