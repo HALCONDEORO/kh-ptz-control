@@ -9,11 +9,11 @@ site:
 cameras:
   - id: platform
     role: platform
-    ip: "172.16.1.11"
+    ip: "192.168.1.11"
     visca_id: "81"
   - id: comments
     role: comments
-    ip: "172.16.1.12"
+    ip: "192.168.1.12"
     visca_id: "82"
 
 atem:
