@@ -1,0 +1,13 @@
+# khptz-autoupdate.timer — when the cycle may look. The gate inside the cycle
+# decides whether it may act: a timer firing during a meeting updates nothing.
+[Unit]
+Description=KH PTZ Control auto-update window
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=30m
+Persistent=true
+Unit=khptz-autoupdate.service
+
+[Install]
+WantedBy=timers.target
