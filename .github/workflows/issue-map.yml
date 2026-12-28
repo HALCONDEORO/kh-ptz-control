@@ -3,14 +3,14 @@ name: Issue dependency snapshot
 on:
   pull_request:
     paths:
-      - 'docs/ISSUE_BLOCKS_MAP.md'
+      - 'docs/historical/ISSUE_BLOCKS_MAP.md'
       - 'scripts/check_issue_blocks_map.py'
       - 'tests/test_issue_blocks_map.py'
       - '.github/workflows/issue-map.yml'
   push:
     branches: [main]
     paths:
-      - 'docs/ISSUE_BLOCKS_MAP.md'
+      - 'docs/historical/ISSUE_BLOCKS_MAP.md'
       - 'scripts/check_issue_blocks_map.py'
       - 'tests/test_issue_blocks_map.py'
       - '.github/workflows/issue-map.yml'
