@@ -3,9 +3,12 @@
 How a product install updates itself from a published release, and what stops it
 from doing something worse than staying on the version it has.
 
-Status: the decision layer is implemented and tested (`application/autoupdate.py`,
-`tests/test_autoupdate.py`). The execution layer — downloading, re-deploying,
-health-checking, rolling back — is the next step and is not in this tree yet.
+Status: implemented. The rules live in `application/autoupdate.py`, the cycle in
+`application/autoupdate_runner.py`, the appliance wiring in
+`application/autoupdate_cli.py`, and the units in
+`runtime/systemd/khptz-autoupdate.{service,timer}`. 52 tests cover the rules and
+the cycle, including a failed install, a failed health check and a failed
+rollback.
 
 ## Trust model
 
@@ -66,20 +69,34 @@ Each refusal carries the reason in words, so `khptz autoupdate status` can say
 
 ## Activation and off switch
 
-One line, run once on the appliance:
+One line, run once on the appliance. It installs the newest published release
+(which is the one that carries the updater) and switches auto-update on:
 
 ```bash
-sudo khptz autoupdate enable
+cd ~/khptz-1.2.4 && git fetch --tags origin && git checkout --detach "$(git tag -l 'v*' | sort -V | tail -1)" && sudo bash install_khptz_rpi.sh --wizard-user isl ; cd /opt/khptz && sudo python3 -m application.autoupdate_cli enable
 ```
 
-It installs a systemd timer (daily, quiet hours) and leaves a marker file. Off:
+It prints `Version X.Y.Z (commit …)` from the installer and then
+`auto-update on: stable releases only, when nobody is using the cameras`.
+
+From then on the timer fires once a day at 03:30 (with up to 30 minutes of
+jitter) and the gate decides whether that particular night is safe.
+
+Off, for good:
 
 ```bash
-sudo khptz autoupdate disable
+cd /opt/khptz && sudo python3 -m application.autoupdate_cli disable
 ```
 
-`disable` removes the timer and writes the marker the gate checks first, so a
-stale timer cannot resurrect updates after the operator has said stop.
+`disable` removes the timer and writes `/etc/khptz/autoupdate.disabled`, which
+the gate checks first and the unit refuses to start without, so a stale timer
+cannot resurrect updates after the operator has said stop.
+
+To see what it did last, and what it would do now:
+
+```bash
+cd /opt/khptz && sudo python3 -m application.autoupdate_cli status
+```
 
 ## What this deliberately does not do
 
