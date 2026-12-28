@@ -8,17 +8,14 @@ This project uses a simple versioning approach while it is still in early produc
 - Minor version: new features or significant refactors.
 - Major version: breaking changes for installation, configuration or customer deployments.
 
-## Unreleased
+## 1.2.4 - release candidate (2026-12-28)
 
-### Added
+Tagged `v1.2.4` and published as a pre-release for the supervised hall
+installation on 28 December 2026, from commit
+`5dd3c52bc394a66404f9fd5055ef17c67e361750`. Physical acceptance on the hall
+Raspberry Pi is still pending and this release clears no release-readiness row.
 
-- Editable Comments → Home position: holding the Comments → Home button for
-  five seconds asks for confirmation and saves the current Comments camera
-  framing to a dedicated VISCA preset slot in the camera's own memory. A tap
-  recalls the saved position from then on; installs that never save one keep
-  the previous mechanical-home behaviour.
-
-## 1.2.4 - release preparation (2026-11-24)
+### Camera power and confirmations
 
 - Add a compact USER camera power toggle with pause/play and two-camera icons,
   pastel state colors, accessible labels and standby-only tooltips.
@@ -32,6 +29,11 @@ This project uses a simple versioning approach while it is still in early produc
 
 ### Added
 
+- Editable Comments → Home position: holding the Comments → Home button for
+  five seconds asks for confirmation and saves the current Comments camera
+  framing to a dedicated VISCA preset slot in the camera's own memory. A tap
+  recalls the saved position from then on; installs that never save one keep
+  the previous mechanical-home behaviour.
 - Add offline user Help through a quiet corner question mark below Admin Mode,
   with eight tutorials, read-only status/version and STOP BOTH CAMERAS without
   confirmation. Reuse the full queued-movement cancellation and runtime STOP
