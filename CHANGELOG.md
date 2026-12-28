@@ -8,6 +8,31 @@ This project uses a simple versioning approach while it is still in early produc
 - Minor version: new features or significant refactors.
 - Major version: breaking changes for installation, configuration or customer deployments.
 
+## 1.2.7 (2026-12-28)
+
+### Added
+
+- **Updates from Settings.** A new "Updates" section in the configuration dialog
+  shows the installed version and offers two buttons. *Check for updates* reads
+  the published releases and changes nothing. *Update now* installs the newest
+  published release, keeps a backup, and rolls back on its own if the appliance
+  does not come back healthy; the result is shown in words, including the reason
+  when it declines because someone is using the cameras. Updates are off until
+  someone presses the button: nothing installs itself in the background.
+- An optional daily auto-update (`khptz-autoupdate.timer`, 03:30 with up to 30
+  minutes of jitter) that runs the same gate and the same cycle. It is off
+  unless the operator switches it on, and the button does not depend on it.
+  The trust rules are documented in `docs/AUTOUPDATE.md`.
+
+### Fixed
+
+- The installer no longer aborts on a Debian 11 appliance whose apt sources have
+  moved to `archive.debian.org`: `scripts/repair_rpi_runtime.sh` tolerates the
+  404 and carries on, so a machine that is otherwise healthy still installs.
+- The one-line activation command stops the service first, chains the install
+  and the follow-up step with `&&` so a failed install cannot run it, and always
+  starts the service again at the end.
+
 ## 1.2.6 (2026-12-28)
 
 ### Fixed
