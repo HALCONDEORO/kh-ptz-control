@@ -447,7 +447,19 @@ class RightPanel:
                 if callable(record_activity):
                     record_activity()
                 if self._motion_widget.isEnabled():
-                    mw._zoom_timer.start()
+                    # The first intent of a gesture is not a burst: sending it
+                    # now starts the lens on press instead of waiting for the
+                    # debounce to expire after the operator stops moving. Later
+                    # values still coalesce at the debounce interval, and an
+                    # in-flight command is left to the dispatcher's pending slot.
+                    if not mw._zoom_timer.isActive() and not self._zoom_dispatcher.is_running():
+                        # Leading edge: send this one now and let the timer stay
+                        # idle, so a single change is not sent twice. Further
+                        # movement in the same gesture starts the timer below and
+                        # coalesces into one trailing send.
+                        _send_zoom_absolute()
+                    else:
+                        mw._zoom_timer.start()
 
         mw.ZoomSlider.valueChanged.connect(_zoom_value_changed)
 
