@@ -8,6 +8,54 @@ This project uses a simple versioning approach while it is still in early produc
 - Minor version: new features or significant refactors.
 - Major version: breaking changes for installation, configuration or customer deployments.
 
+## 1.2.9 (2026-12-28)
+
+### Fixed
+
+- The version the application reports is now the release it belongs to.
+  `VERSION` still said `1.2.6` while 1.2.7 and 1.2.8 were published, so Settings
+  and the update panel compared a stale number with the published releases and
+  kept offering an update that was already installed. `VERSION` now holds
+  `1.2.9`, and the release process says why it has to equal the tag exactly.
+- The layout editor header read `WEB EDITOR · PHASE 1` on the appliance and
+  `HTTPS LAN TEST` on the network, neither of which describes it. It reads
+  `KH PTZ CONTROL · HALL LAYOUT EDITOR`, with a `NO CAMERAS` badge instead of
+  `SIMULATION`.
+- The Help button label used a bare ampersand, so Qt read the letter after it as
+  a keyboard mnemonic and drew `Help _Documentation`. It renders
+  `Help & Documentation`.
+
+## 1.2.8 (2026-12-28)
+
+### Added
+
+- A room draws its own seating on the appliance: Settings → Data → Hall Layout →
+  *Edit hall layout…* opens the editor in a browser window signed in with the
+  administrator password. Add seats, drag them into place, give each one its
+  label and its camera memory (`0` = no camera yet), save, and close the window;
+  the application reloads the room from the saved layout. It refuses to open or
+  save while an operator session is running, it never sends CALL, SET or PTZ,
+  and it keeps a backup of the previous revision. Where the layout is stored and
+  what the editor will not do: `docs/operate/HALL_LAYOUT_EDITOR.md`.
+- The same steps, one marked picture per step, in the README and on the project
+  site.
+
+### Fixed
+
+- The editor page used to say it only saved to a test folder, which was true of
+  the phase 1 prototype and false of the editor the administrator screen opens.
+  The notice now follows the mode the server reports.
+- The documentation moved into four lanes (install, operate, build, historical)
+  with every reference rewritten, and the index became a front door rather than
+  a list.
+
+### Known limits
+
+- The seat editor, the layout reload and the camera memories are validated by
+  tests and on a scratch layout, not against real cameras or a real room. Phase 3
+  of the editor (seat identity separate from the camera preset, versioned
+  migration, alignment, multi-select) is still pending.
+
 ## 1.2.7 (2026-12-28)
 
 ### Added
@@ -74,6 +122,16 @@ This project uses a simple versioning approach while it is still in early produc
   framing to a dedicated VISCA preset slot in the camera's own memory. A tap
   recalls the saved position from then on; installs that never save one keep
   the previous mechanical-home behaviour.
+
+### Dependencies
+
+- PyYAML `>=6.0.5,<7` on Python 3.10 and newer, from `>=6.0.4`. The
+  `>=6.0.3` line for Python 3.9 is unchanged, so the Bullseye appliance still
+  installs.
+- ruff `>=0.17.8,<1`, from `>=0.17.7`. Development and CI only; it is not
+  installed on an appliance.
+- packaging `>=26.4,<27` on Python 3.10 and newer, from `>=26.3`. The
+  `>=26.3,<26.4` cap for Python 3.9 is unchanged.
 
 ## 1.2.4 - release preparation (2026-11-24)
 
